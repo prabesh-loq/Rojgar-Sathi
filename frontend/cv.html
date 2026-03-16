@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RojgarSathi — My CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Nepali&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#0f0f11;--surface:#1a1a1f;--surface2:#222228;--border:#2e2e38;
+      --accent:#e8622a;--accent2:#f0954a;--text:#f0ede8;--text2:#9b9890;--text3:#5a5856;
+      --radius:14px;--font:'Plus Jakarta Sans',sans-serif;--font-nep:'Tiro Devanagari Nepali',serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+    /* NAVBAR */
+    nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:60px;border-bottom:1px solid var(--border);background:var(--bg);flex-shrink:0;}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+    .logo-text{font-size:17px;font-weight:700;color:var(--text);}
+    .logo-text span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .lang-toggle{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:3px;gap:2px;}
+    .lang-btn{padding:5px 14px;border-radius:25px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text2);font-family:var(--font);}
+    .lang-btn.active{background:var(--accent);color:white;}
+    .nav-btn{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.2s;}
+    .nav-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .nav-btn.active-page{border-color:var(--accent);color:var(--accent);}
+
+    /* MAIN LAYOUT */
+    .main{display:flex;flex:1;overflow:hidden;}
+
+    /* SIDEBAR */
+    .sidebar{width:210px;border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+    .sidebar-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);padding:0 8px;margin:10px 0 4px;}
+    .sidebar-label:first-child{margin-top:0;}
+    .sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:1px solid transparent;text-decoration:none;transition:all 0.15s;}
+    .sidebar-item:hover{background:var(--surface2);color:var(--text);}
+    .sidebar-item.active{background:var(--surface2);border-color:var(--border);color:var(--text);}
+    .s-icon{font-size:15px;}
+    .progress-card{margin-top:auto;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+    .progress-title{font-size:10px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;}
+    .progress-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);margin-bottom:7px;}
+    .progress-step.done{color:var(--accent2);}
+    .progress-step.current{color:var(--text);font-weight:600;}
+    .step-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;}
+    .progress-step.done .step-dot{background:var(--accent);}
+    .progress-step.current .step-dot{background:var(--accent);box-shadow:0 0 6px var(--accent);}
+    .new-person-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text3);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.15s;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .new-person-btn:hover {
+      background: rgba(226,75,74,0.1);
+      border-color: rgba(226,75,74,0.3);
+      color: #e24b4a;
+    }
+
+    /* CONTENT AREA */
+    .content{flex:1;display:flex;overflow:hidden;}
+
+    /* LEFT — form */
+    .form-panel{width:340px;border-right:1px solid var(--border);padding:24px 20px;overflow-y:auto;flex-shrink:0;}
+    .form-panel::-webkit-scrollbar{width:4px;}
+    .form-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+    .page-title{font-size:18px;font-weight:700;margin-bottom:4px;}
+    .page-sub{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.5;}
+
+    .chat-source{background:linear-gradient(135deg,rgba(232,98,42,0.12),rgba(240,149,74,0.06));border:1px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:16px;font-size:13px;cursor:pointer;transition:all 0.2s;}
+    .chat-source:hover{background:rgba(232,98,42,0.18);}
+    .chat-source strong{color:var(--accent);display:block;margin-bottom:3px;}
+    .chat-source span{color:var(--text2);font-size:12px;}
+
+    .divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--text3);font-size:12px;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    .form-group{margin-bottom:14px;}
+    .form-label{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:0.05em;}
+    .form-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:13px;color:var(--text);font-family:var(--font);outline:none;transition:border-color 0.2s;}
+    .form-input:focus{border-color:var(--accent);}
+    .form-input::placeholder{color:var(--text3);}
+    textarea.form-input{resize:vertical;min-height:70px;line-height:1.5;}
+
+    .generate-btn{width:100%;padding:12px;background:var(--accent);color:white;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:6px;}
+    .generate-btn:hover{background:var(--accent2);}
+    .generate-btn:disabled{background:var(--surface2);color:var(--text3);cursor:not-allowed;}
+    .clear-btn{width:100%;padding:10px;background:transparent;color:var(--text3);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:8px;}
+    .clear-btn:hover{border-color:#e24b4a;color:#e24b4a;}
+
+    /* RIGHT — CV preview */
+    .cv-preview{flex:1;padding:24px;overflow-y:auto;background:var(--surface);}
+    .cv-preview::-webkit-scrollbar{width:4px;}
+    .cv-preview::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+    .cv-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+    .cv-toolbar-title{font-size:14px;font-weight:600;color:var(--text2);}
+    .download-btn{padding:8px 18px;background:var(--accent);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .download-btn:hover{background:var(--accent2);}
+    .print-btn{padding:8px 18px;background:transparent;color:var(--text2);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-right:8px;}
+    .print-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+    /* The actual CV card — white for print */
+    .cv-card{background:white;color:#1a1a1a;border-radius:12px;padding:36px 40px;max-width:680px;margin:0 auto;font-family:'Plus Jakarta Sans',sans-serif;}
+    .cv-name{font-size:26px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+    .cv-location{font-size:13px;color:#666;margin-bottom:14px;}
+    .cv-contact{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+    .cv-contact span{font-size:12px;color:#555;}
+    .cv-section{margin-bottom:20px;}
+    .cv-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4px;margin-bottom:12px;}
+    .cv-summary{font-size:13px;color:#333;line-height:1.65;}
+    .cv-skills{display:flex;flex-wrap:wrap;gap:6px;}
+    .cv-skill{padding:4px 12px;background:#f5f5f5;border-radius:20px;font-size:12px;color:#444;font-weight:500;}
+    .cv-exp-item,.cv-edu-item{margin-bottom:12px;}
+    .cv-exp-title{font-size:14px;font-weight:600;color:#1a1a1a;}
+    .cv-exp-company{font-size:12px;color:#666;margin-bottom:4px;}
+    .cv-exp-desc{font-size:13px;color:#444;line-height:1.55;}
+    .cv-edu-degree{font-size:14px;font-weight:600;color:#1a1a1a;}
+    .cv-edu-inst{font-size:12px;color:#666;}
+
+    .empty-cv{text-align:center;padding:60px 20px;color:var(--text3);}
+    .empty-cv .e-icon{font-size:40px;margin-bottom:14px;}
+    .empty-cv p{font-size:13px;line-height:1.7;}
+
+    /* Loading spinner */
+    .spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:8px;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+    @media(max-width:768px){.sidebar{display:none;}.form-panel{width:100%;border-right:none;}.cv-preview{display:none;}}
+    @media print{
+      nav,.sidebar,.form-panel,.cv-toolbar{display:none!important;}
+      body{overflow:visible!important;height:auto!important;}
+      .main,.content,.cv-preview{display:block!important;overflow:visible!important;height:auto!important;}
+      .cv-preview{padding:0;background:white;}
+      .cv-card{border-radius:0;padding:28px 32px;box-shadow:none;max-width:100%;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html">
+      <div class="logo-icon">🎯</div>
+      <span class="logo-text">Rojgar<span>Sathi</span></span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-np" onclick="setLang('np')">नेपाली</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="sidebar">
+      <div class="sidebar-label" data-en="Menu" data-np="मेनु">Menu</div>
+      <a href="index.html"     class="sidebar-item"><span class="s-icon">💬</span><span data-en="Career Chat"      data-np="क्यारियर च्याट">Career Chat</span></a>
+      <a href="cv.html"        class="sidebar-item active"><span class="s-icon">📄</span><span data-en="My CV"           data-np="मेरो CV">My CV</span></a>
+      <a href="jobs.html"      class="sidebar-item"><span class="s-icon">💼</span><span data-en="Job Listings"     data-np="जागिर सूची">Job Listings</span></a>
+      <a href="interview.html" class="sidebar-item"><span class="s-icon">🎤</span><span data-en="Mock Interview"   data-np="अभ्यास अन्तर्वार्ता">Mock Interview</span></a>
+      <div class="sidebar-label" data-en="Your Progress" data-np="तपाईंको प्रगति">Your Progress</div>
+      <div class="progress-card">
+        <div class="progress-title" data-en="Journey" data-np="यात्रा">Journey</div>
+        <div class="progress-step done"><div class="step-dot"></div><span data-en="Career Assessment" data-np="क्यारियर मूल्यांकन">Career Assessment</span></div>
+        <div class="progress-step current"><div class="step-dot"></div><span data-en="Build CV"           data-np="CV बनाउनुस्">Build CV</span></div>
+        <div class="progress-step"><div class="step-dot"></div><span data-en="Find Jobs"          data-np="जागिर खोज्नुस्">Find Jobs</span></div>
+        <div class="progress-step"><div class="step-dot"></div><span data-en="Practice Interview" data-np="अन्तर्वार्ता अभ्यास">Practice Interview</span></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- FORM PANEL -->
+      <div class="form-panel">
+        <div class="page-title" data-en="Build Your CV" data-np="आफ्नो CV बनाउनुस्">Build Your CV</div>
+        <div class="page-sub" data-en="Fill in your details and AI will generate a professional CV for you." data-np="आफ्नो विवरण भर्नुस् र AI ले तपाईंको लागि पेशेवर CV बनाउनेछ।">Fill in your details and AI will generate a professional CV for you.</div>
+
+        <!-- Auto-fill from chat button -->
+        <div class="chat-source" onclick="loadFromChat()">
+          <strong data-en="⚡ Auto-fill from your chat" data-np="⚡ च्याटबाट स्वतः भर्नुस्">⚡ Auto-fill from your chat</strong>
+          <span data-en="If you already chatted with RojgarSathi, click here to auto-fill your details." data-np="यदि तपाईंले RojgarSathi सँग कुरा गर्नुभयो भने, यहाँ क्लिक गर्नुस्।">If you already chatted with RojgarSathi, click here to auto-fill your details.</span>
+        </div>
+
+        <div class="divider" data-en="or fill manually" data-np="वा म्यानुअल भर्नुस्">or fill manually</div>
+
+        <div class="form-group">
+          <label class="form-label" data-en="Full Name" data-np="पूरा नाम">Full Name</label>
+          <input class="form-input" id="f-name" type="text" data-en-placeholder="e.g. Ram Sharma" data-np-placeholder="जस्तै: राम शर्मा" placeholder="e.g. Ram Sharma" oninput="livePreview(); saveForm()"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Email" data-np="इमेल">Email</label>
+          <input class="form-input" id="f-email" type="email" placeholder="ram@gmail.com" oninput="livePreview(); saveForm()"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Phone" data-np="फोन">Phone</label>
+          <input class="form-input" id="f-phone" type="text" placeholder="98XXXXXXXX" oninput="livePreview(); saveForm()"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Education" data-np="शिक्षा">Education</label>
+          <textarea class="form-input" id="f-edu" data-en-placeholder="e.g. +2 Science, Kathmandu Model College, 2024" data-np-placeholder="जस्तै: +२ विज्ञान, काठमाडौं मोडल कलेज, २०२४" placeholder="e.g. +2 Science, Kathmandu Model College, 2024" oninput="livePreview(); saveForm()"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Skills" data-np="सीपहरू">Skills</label>
+          <textarea class="form-input" id="f-skills" data-en-placeholder="e.g. HTML, CSS, MS Excel, Communication" data-np-placeholder="जस्तै: HTML, CSS, MS Excel, सञ्चार" placeholder="e.g. HTML, CSS, MS Excel, Communication" oninput="livePreview(); saveForm()"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Work Experience" data-np="कार्य अनुभव">Work Experience</label>
+          <textarea class="form-input" id="f-exp" data-en-placeholder="Any jobs, freelance, internships, or projects (write 'None' if no experience)" data-np-placeholder="कुनै काम, फ्रिल्यान्स, इन्टर्नशिप वा प्रोजेक्ट (अनुभव नभए 'छैन' लेख्नुस्)" placeholder="Any jobs, freelance work, internships or projects" oninput="livePreview(); saveForm()"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Target Job Role" data-np="लक्षित जागिर">Target Job Role</label>
+          <input class="form-input" id="f-role" type="text" data-en-placeholder="e.g. Junior Web Developer" data-np-placeholder="जस्तै: Junior Web Developer" placeholder="e.g. Junior Web Developer" oninput="livePreview(); saveForm()"/>
+        </div>
+
+        <button class="generate-btn" id="gen-btn" onclick="generateCV()">
+          <span data-en="✨ Generate My CV" data-np="✨ मेरो CV बनाउनुस्">✨ Generate My CV</span>
+        </button>
+        <button class="clear-btn" onclick="clearForm()" data-en="🗑 Clear Form" data-np="🗑 फारम खाली गर्नुस्">🗑 Clear Form</button>
+      </div>
+
+      <!-- CV PREVIEW -->
+      <div class="cv-preview">
+        <div class="cv-toolbar">
+          <span class="cv-toolbar-title" data-en="CV Preview" data-np="CV पूर्वावलोकन">CV Preview</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="print-btn" onclick="printCV()" data-en="🖨 Print" data-np="🖨 प्रिन्ट">🖨 Print</button>
+            <button class="download-btn" onclick="downloadCV()" data-en="⬇ Download PDF" data-np="⬇ PDF डाउनलोड">⬇ Download PDF</button>
+          </div>
+        </div>
+        <div id="cv-output">
+          <div class="empty-cv">
+            <div class="e-icon">📄</div>
+            <p data-en="Your CV will appear here once generated." data-np="तपाईंको CV बनेपछि यहाँ देखिनेछ।">Your CV will appear here once generated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    const BACKEND = 'http://localhost:5000';
+    let cvData = null;
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('rojgar_lang', lang);
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-np').classList.toggle('active', lang === 'np');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const enP = el.getAttribute('data-en-placeholder');
+        const npP = el.getAttribute('data-np-placeholder');
+        if (enP && npP) { el.placeholder = lang === 'en' ? enP : npP; return; }
+        const enT = el.getAttribute('data-en');
+        const npT = el.getAttribute('data-np');
+        if (enT && npT) el.textContent = lang === 'en' ? enT : npT;
+      });
+      document.body.style.fontFamily = lang === 'np' ? "var(--font-nep)" : "var(--font)";
+    }
+
+    // Try to auto-fill from chat history saved in localStorage
+    function loadFromChat() {
+      const saved = sessionStorage.getItem('rojgar_messages');
+      if (!saved) {
+        alert(currentLang === 'en'
+          ? 'No chat found. Please chat with RojgarSathi first.'
+          : 'च्याट फेला परेन। पहिले RojgarSathi सँग कुरा गर्नुस्।');
+        return;
+      }
+      // Send the conversation to backend to extract CV data
+      generateCVFromChat(JSON.parse(saved));
+    }
+
+    async function generateCVFromChat(messages) {
+      const btn = document.getElementById('gen-btn');
+      btn.innerHTML = '<span class="spinner"></span>' + (currentLang === 'en' ? 'Generating...' : 'बनाउँदै...');
+      btn.disabled = true;
+      try {
+        const res  = await fetch(`${BACKEND}/generate-cv-from-chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages })
+        });
+        const data = await res.json();
+        if (data.cv) { cvData = data.cv; renderCV(data.cv); }
+        else alert(currentLang === 'en' ? 'Failed to generate CV. Try filling manually.' : 'CV बनाउन सकिएन। म्यानुअल भर्नुस्।');
+      } catch (e) {
+        alert(currentLang === 'en' ? 'Server error. Make sure backend is running.' : 'सर्भर त्रुटि।');
+      }
+      btn.disabled = false;
+      btn.innerHTML = `<span data-en="✨ Generate My CV" data-np="✨ मेरो CV बनाउनुस्">✨ Generate My CV</span>`;
+    }
+
+    async function generateCV() {
+      const profile = {
+        name:        document.getElementById('f-name').value,
+        email:       document.getElementById('f-email').value,
+        phone:       document.getElementById('f-phone').value,
+        education:   document.getElementById('f-edu').value,
+        skills:      document.getElementById('f-skills').value,
+        experience:  document.getElementById('f-exp').value,
+        target_role: document.getElementById('f-role').value,
+      };
+      if (!profile.name || !profile.skills) {
+        alert(currentLang === 'en' ? 'Please fill in at least your name and skills.' : 'कम्तीमा नाम र सीप भर्नुस्।');
+        return;
+      }
+      const btn = document.getElementById('gen-btn');
+      btn.innerHTML = '<span class="spinner"></span>' + (currentLang === 'en' ? 'Generating...' : 'बनाउँदै...');
+      btn.disabled = true;
+      try {
+        const res  = await fetch(`${BACKEND}/generate-cv-from-form`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile })
+        });
+        const data = await res.json();
+        if (data.cv) { cvData = data.cv; renderCV(data.cv); }
+        else alert(currentLang === 'en' ? 'Generation failed. Try again.' : 'फेरि प्रयास गर्नुस्।');
+      } catch (e) {
+        alert(currentLang === 'en' ? 'Cannot connect to server.' : 'सर्भरसँग जडान हुन सकिएन।');
+      }
+      btn.disabled = false;
+      btn.innerHTML = `<span data-en="✨ Generate My CV" data-np="✨ मेरो CV बनाउनुस्">✨ Generate My CV</span>`;
+    }
+
+    function renderCV(cv) {
+      const exp = (cv.experience || []).map(e => `
+        <div class="cv-exp-item">
+          <div class="cv-exp-title">${e.title || ''}</div>
+          <div class="cv-exp-company">${e.company || ''} ${e.duration ? '· ' + e.duration : ''}</div>
+          ${e.description ? `<div class="cv-exp-desc">${e.description}</div>` : ''}
+        </div>`).join('');
+
+      const edu = (cv.education || []).map(e => `
+        <div class="cv-edu-item">
+          <div class="cv-edu-degree">${e.degree || ''}</div>
+          <div class="cv-edu-inst">${e.institution || ''} ${e.year ? '· ' + e.year : ''}</div>
+        </div>`).join('');
+
+      const skills = (cv.skills || []).map(s => `<span class="cv-skill">${s}</span>`).join('');
+
+      document.getElementById('cv-output').innerHTML = `
+        <div class="cv-card" id="cv-card">
+          <div class="cv-name">${cv.name || 'Your Name'}</div>
+          <div class="cv-location">📍 ${cv.location || 'Kathmandu, Nepal'}</div>
+          <div class="cv-contact">
+            ${cv.email ? `<span>✉️ ${cv.email}</span>` : ''}
+            ${cv.phone ? `<span>📱 ${cv.phone}</span>` : ''}
+            ${(cv.languages||[]).length ? `<span>🗣 ${cv.languages.join(', ')}</span>` : ''}
+          </div>
+          ${cv.summary ? `<div class="cv-section"><div class="cv-section-title">Summary</div><div class="cv-summary">${cv.summary}</div></div>` : ''}
+          ${skills ? `<div class="cv-section"><div class="cv-section-title">Skills</div><div class="cv-skills">${skills}</div></div>` : ''}
+          ${exp ? `<div class="cv-section"><div class="cv-section-title">Experience</div>${exp}</div>` : ''}
+          ${edu ? `<div class="cv-section"><div class="cv-section-title">Education</div>${edu}</div>` : ''}
+        </div>`;
+    }
+
+    function downloadCV() {
+      if (!cvData) {
+        alert(currentLang === 'en' ? 'Please generate your CV first.' : 'पहिले CV बनाउनुस्।');
+        return;
+      }
+      window.print();
+    }
+
+    // ---- PRINT ----
+    // Separate print button — always prints whatever is in the preview
+    function printCV() {
+      const output = document.getElementById('cv-output');
+      if (!output || output.querySelector('.empty-cv')) {
+        alert(currentLang === 'en'
+          ? 'Nothing to print yet. Fill the form or generate your CV first.'
+          : 'अझै केही छैन। पहिले CV बनाउनुस्।');
+        return;
+      }
+      window.print();
+    }
+
+    // ---- FORM PERSISTENCE ----
+    // Save all form fields to localStorage every time user types
+    function saveForm() {
+      const formData = {
+        name:  document.getElementById('f-name').value,
+        email: document.getElementById('f-email').value,
+        phone: document.getElementById('f-phone').value,
+        edu:   document.getElementById('f-edu').value,
+        skills:document.getElementById('f-skills').value,
+        exp:   document.getElementById('f-exp').value,
+        role:  document.getElementById('f-role').value,
+      };
+      localStorage.setItem('rojgar_form', JSON.stringify(formData));
+    }
+
+    // Load form fields from localStorage when page opens
+    function loadForm() {
+      const saved = localStorage.getItem('rojgar_form');
+      if (!saved) return;
+      const d = JSON.parse(saved);
+      if (d.name)   document.getElementById('f-name').value   = d.name;
+      if (d.email)  document.getElementById('f-email').value  = d.email;
+      if (d.phone)  document.getElementById('f-phone').value  = d.phone;
+      if (d.edu)    document.getElementById('f-edu').value    = d.edu;
+      if (d.skills) document.getElementById('f-skills').value = d.skills;
+      if (d.exp)    document.getElementById('f-exp').value    = d.exp;
+      if (d.role)   document.getElementById('f-role').value   = d.role;
+      // Trigger live preview with loaded data
+      livePreview();
+    }
+
+    // Clear form and remove from localStorage
+    function clearForm() {
+      const confirmMsg = currentLang === 'en'
+        ? 'Clear all form fields?'
+        : 'सबै फारम फिल्डहरू खाली गर्ने?';
+      if (!confirm(confirmMsg)) return;
+
+      ['f-name','f-email','f-phone','f-edu','f-skills','f-exp','f-role']
+        .forEach(id => document.getElementById(id).value = '');
+
+      localStorage.removeItem('rojgar_form');
+
+      // Reset preview to empty state
+      document.getElementById('cv-output').innerHTML = `
+        <div class="empty-cv">
+          <div class="e-icon">📄</div>
+          <p>${currentLang === 'en'
+            ? 'Your CV will appear here as you type.'
+            : 'तपाईंको CV यहाँ देखिनेछ।'}</p>
+        </div>`;
+      cvData = null;
+    }
+
+    // ---- LIVE PREVIEW ----
+    // Updates the CV preview in real time as the user types in the form.
+    // No AI needed — just reads the form fields and renders them directly.
+    function livePreview() {
+      const name     = document.getElementById('f-name').value.trim();
+      const email    = document.getElementById('f-email').value.trim();
+      const phone    = document.getElementById('f-phone').value.trim();
+      const edu      = document.getElementById('f-edu').value.trim();
+      const skills   = document.getElementById('f-skills').value.trim();
+      const exp      = document.getElementById('f-exp').value.trim();
+      const role     = document.getElementById('f-role').value.trim();
+
+      // Don't show anything until at least a name is typed
+      if (!name) {
+        document.getElementById('cv-output').innerHTML = `
+          <div class="empty-cv">
+            <div class="e-icon">📄</div>
+            <p data-en="Your CV will appear here once generated." data-np="तपाईंको CV बनेपछि यहाँ देखिनेछ।">
+              Your CV will appear here as you type.
+            </p>
+          </div>`;
+        return;
+      }
+
+      // Build skills pills from comma-separated input
+      const skillPills = skills
+        ? skills.split(',').map(s => s.trim()).filter(Boolean)
+            .map(s => `<span class="cv-skill">${s}</span>`).join('')
+        : '';
+
+      // Build education block
+      const eduBlock = edu
+        ? `<div class="cv-edu-item">
+             <div class="cv-edu-degree">${edu}</div>
+           </div>`
+        : '';
+
+      // Build experience block
+      const expBlock = exp && exp.toLowerCase() !== 'none' && exp !== 'छैन'
+        ? `<div class="cv-exp-item">
+             <div class="cv-exp-desc">${exp}</div>
+           </div>`
+        : '';
+
+      // Build summary from role
+      const summary = role
+        ? `Motivated individual seeking a position as ${role} in Kathmandu. Eager to contribute skills and grow professionally.`
+        : '';
+
+      document.getElementById('cv-output').innerHTML = `
+        <div class="cv-card" id="cv-card">
+          <div class="cv-name">${name}</div>
+          ${role ? `<div class="cv-location">🎯 ${role}</div>` : ''}
+          <div class="cv-location">📍 Kathmandu, Nepal</div>
+          <div class="cv-contact">
+            ${email ? `<span>✉️ ${email}</span>` : ''}
+            ${phone ? `<span>📱 ${phone}</span>` : ''}
+            <span>🗣 Nepali, English</span>
+          </div>
+          ${summary ? `
+            <div class="cv-section">
+              <div class="cv-section-title">Summary</div>
+              <div class="cv-summary">${summary}</div>
+            </div>` : ''}
+          ${skillPills ? `
+            <div class="cv-section">
+              <div class="cv-section-title">Skills</div>
+              <div class="cv-skills">${skillPills}</div>
+            </div>` : ''}
+          ${expBlock ? `
+            <div class="cv-section">
+              <div class="cv-section-title">Experience</div>
+              ${expBlock}
+            </div>` : ''}
+          ${eduBlock ? `
+            <div class="cv-section">
+              <div class="cv-section-title">Education</div>
+              ${eduBlock}
+            </div>` : ''}
+          <div style="margin-top:20px;padding-top:12px;border-top:1px solid #eee;font-size:11px;color:#aaa;text-align:center;">
+            ✨ Hit "Generate My CV" for an AI-polished version
+          </div>
+        </div>`;
+    }
+  
+    function newPerson() {
+      const msg = 'Start fresh for a new person? This will clear all saved data.';
+      if (!confirm(msg)) return;
+      sessionStorage.removeItem('rojgar_messages');
+      sessionStorage.removeItem('rojgar_lang_mode');
+      localStorage.removeItem('rojgar_chat');
+      localStorage.removeItem('rojgar_form');
+      window.location.href = 'welcome.html';
+    }
+
+    // Load saved language on page open
+    const savedLang = localStorage.getItem('rojgar_lang') || 'en';
+    if (savedLang !== 'en') setLang(savedLang);
+
+    // Load saved form data on page open
+    loadForm();
+  </script>
+</body>
+</html>

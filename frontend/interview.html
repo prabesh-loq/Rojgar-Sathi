@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RojgarSathi — Mock Interview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Nepali&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <style>
+    :root{--bg:#0f0f11;--surface:#1a1a1f;--surface2:#222228;--border:#2e2e38;--accent:#e8622a;--accent2:#f0954a;--text:#f0ede8;--text2:#9b9890;--text3:#5a5856;--radius:14px;--font:'Plus Jakarta Sans',sans-serif;--font-nep:'Tiro Devanagari Nepali',serif;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:60px;border-bottom:1px solid var(--border);background:var(--bg);flex-shrink:0;}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+    .logo-text{font-size:17px;font-weight:700;color:var(--text);}
+    .logo-text span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .lang-toggle{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:3px;gap:2px;}
+    .lang-btn{padding:5px 14px;border-radius:25px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text2);font-family:var(--font);}
+    .lang-btn.active{background:var(--accent);color:white;}
+    .nav-btn{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.2s;}
+    .nav-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .nav-btn.active-page{border-color:var(--accent);color:var(--accent);}
+    .main{display:flex;flex:1;overflow:hidden;}
+    .sidebar{width:210px;border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+    .sidebar-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);padding:0 8px;margin:10px 0 4px;}
+    .sidebar-label:first-child{margin-top:0;}
+    .sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:1px solid transparent;text-decoration:none;transition:all 0.15s;}
+    .sidebar-item:hover{background:var(--surface2);color:var(--text);}
+    .sidebar-item.active{background:var(--surface2);border-color:var(--border);color:var(--text);}
+    .s-icon{font-size:15px;}
+    .progress-card{margin-top:auto;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+    .progress-title{font-size:10px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;}
+    .progress-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);margin-bottom:7px;}
+    .progress-step.done{color:var(--accent2);}
+    .progress-step.current{color:var(--text);font-weight:600;}
+    .step-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;}
+    .progress-step.done .step-dot{background:var(--accent);}
+    .progress-step.current .step-dot{background:var(--accent);box-shadow:0 0 6px var(--accent);}
+    .new-person-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text3);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.15s;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .new-person-btn:hover {
+      background: rgba(226,75,74,0.1);
+      border-color: rgba(226,75,74,0.3);
+      color: #e24b4a;
+    }
+
+    /* INTERVIEW CONTENT */
+    .interview-content{flex:1;display:flex;overflow:hidden;}
+
+    /* Setup panel — shown before interview starts */
+    .setup-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:40px;}
+    .setup-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 40px;max-width:480px;width:100%;text-align:center;}
+    .setup-icon{font-size:48px;margin-bottom:16px;}
+    .setup-title{font-size:22px;font-weight:700;margin-bottom:8px;}
+    .setup-sub{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:28px;}
+    .role-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--text);font-family:var(--font);outline:none;margin-bottom:10px;transition:border-color 0.2s;}
+    .role-input:focus{border-color:var(--accent);}
+    .role-input::placeholder{color:var(--text3);}
+    .role-suggestions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:24px;}
+    .role-chip{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);font-size:12px;color:var(--text2);cursor:pointer;transition:all 0.2s;font-family:var(--font);}
+    .role-chip:hover{border-color:var(--accent);color:var(--accent);}
+    .start-btn{width:100%;padding:13px;background:var(--accent);color:white;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .start-btn:hover{background:var(--accent2);}
+
+    /* Interview chat — shown during interview */
+    .interview-chat{flex:1;display:none;flex-direction:column;}
+    .interview-chat.active{display:flex;}
+
+    /* Interview header bar */
+    .interview-header{padding:12px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--surface);}
+    .interview-role{font-size:14px;font-weight:600;}
+    .interview-role span{color:var(--accent);}
+    .question-counter{font-size:12px;color:var(--text2);background:var(--surface2);padding:4px 12px;border-radius:20px;}
+    .end-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text3);font-size:12px;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .end-btn:hover{border-color:#e24b4a;color:#e24b4a;}
+
+    /* Messages */
+    .messages{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;}
+    .messages::-webkit-scrollbar{width:4px;}
+    .messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+    .message{display:flex;gap:10px;animation:fadeUp 0.3s ease;max-width:78%;}
+    .message.user{align-self:flex-end;flex-direction:row-reverse;}
+    .avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:3px;}
+    .avatar.ai{background:var(--surface2);border:1px solid var(--border);}
+    .avatar.user-av{background:var(--accent);}
+    .bubble{padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.65;}
+    .bubble.nepali{font-family:var(--font-nep);font-size:15px;}
+    .message.ai .bubble{background:var(--surface);border:1px solid var(--border);border-top-left-radius:4px;}
+    .message.user .bubble{background:var(--accent);border-top-right-radius:4px;color:white;}
+
+    /* Feedback bubbles — highlighted differently */
+    .message.feedback .bubble{background:rgba(232,98,42,0.08);border:1px solid rgba(232,98,42,0.3);border-top-left-radius:4px;}
+
+    /* Markdown rendering inside AI bubbles */
+    .message.ai .bubble p,.message.feedback .bubble p{margin:0 0 8px;line-height:1.7;}
+    .message.ai .bubble p:last-child,.message.feedback .bubble p:last-child{margin-bottom:0;}
+    .message.ai .bubble strong,.message.feedback .bubble strong{font-weight:600;color:var(--text);}
+    .message.ai .bubble ul,.message.ai .bubble ol,.message.feedback .bubble ul,.message.feedback .bubble ol{margin:6px 0 10px 16px;display:flex;flex-direction:column;gap:4px;}
+    .message.ai .bubble li,.message.feedback .bubble li{line-height:1.6;}
+    .message.ai .bubble h3,.message.feedback .bubble h3{font-size:14px;font-weight:600;color:var(--accent2);margin:8px 0 4px;}
+    .message.ai .bubble blockquote,.message.feedback .bubble blockquote{border-left:3px solid var(--accent);padding-left:10px;color:var(--text2);margin:8px 0;font-style:italic;}
+
+    .typing-indicator{display:flex;align-items:center;gap:4px;padding:6px 2px;}
+    .typing-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:bounce 1.2s infinite;}
+    .typing-dot:nth-child(2){animation-delay:0.2s;}
+    .typing-dot:nth-child(3){animation-delay:0.4s;}
+
+    /* Input */
+    .input-area{padding:14px 24px 18px;border-top:1px solid var(--border);background:var(--bg);flex-shrink:0;}
+    .input-box{display:flex;align-items:flex-end;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;transition:border-color 0.2s;}
+    .input-box:focus-within{border-color:var(--accent);}
+    #userInput{flex:1;background:transparent;border:none;outline:none;font-size:14px;color:var(--text);font-family:var(--font);resize:none;min-height:22px;max-height:120px;line-height:1.5;}
+    #userInput::placeholder{color:var(--text3);}
+    .send-btn{width:36px;height:36px;border-radius:9px;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;}
+    .send-btn:hover{background:var(--accent2);transform:scale(1.05);}
+    .send-btn:disabled{background:var(--surface2);cursor:not-allowed;transform:none;}
+    .send-btn svg{width:16px;height:16px;fill:white;}
+    .input-hint{font-size:11px;color:var(--text3);margin-top:6px;padding:0 4px;}
+
+    /* Voice mode */
+    .voice-toggle{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s;display:flex;align-items:center;gap:6px;}
+    .voice-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    .voice-toggle.on{background:rgba(232,98,42,0.12);border-color:var(--accent);color:var(--accent);}
+    .mic-btn{width:56px;height:56px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.2s;flex-shrink:0;margin:0 auto;}
+    .mic-btn:hover{background:var(--accent2);transform:scale(1.05);}
+    .mic-btn.recording{background:#e24b4a;animation:pulse 1s infinite;}
+    .mic-btn.disabled{background:var(--surface2);cursor:not-allowed;transform:none;}
+    .voice-input-area{display:none;flex-direction:column;align-items:center;gap:10px;padding:18px 24px 20px;border-top:1px solid var(--border);background:var(--bg);}
+    .voice-input-area.active{display:flex;}
+    .voice-status{font-size:13px;color:var(--text2);text-align:center;}
+    .voice-transcript{font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;width:100%;min-height:40px;text-align:center;line-height:1.5;}
+    .send-transcript-btn{padding:8px 20px;background:var(--accent);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;display:none;}
+    .send-transcript-btn:hover{background:var(--accent2);}
+    .speaking-indicator{display:none;align-items:center;gap:8px;font-size:13px;color:var(--accent2);}
+    .speaking-indicator.active{display:flex;}
+    .speak-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 0.8s infinite;}
+    .speak-dot:nth-child(2){animation-delay:0.15s;}
+    .speak-dot:nth-child(3){animation-delay:0.3s;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.85);}}
+
+    /* Score card — shown at end */
+    /* Detailed scorecard */
+    .scorecard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin:8px 0;animation:fadeUp 0.5s ease;}
+    .scorecard-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+    .scorecard-title{font-size:15px;font-weight:700;color:var(--text);}
+    .verdict-badge{font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;}
+    .verdict-excellent{background:rgba(29,158,117,0.15);color:#1D9E75;}
+    .verdict-good{background:rgba(55,138,221,0.15);color:#378ADD;}
+    .verdict-needs{background:rgba(186,117,23,0.15);color:#BA7517;}
+    .verdict-not{background:rgba(226,75,74,0.15);color:#e24b4a;}
+    .overall-score{text-align:center;margin-bottom:20px;padding:16px;background:var(--surface2);border-radius:12px;}
+    .overall-num{font-size:52px;font-weight:700;color:var(--accent);line-height:1;}
+    .overall-den{font-size:18px;color:var(--text3);}
+    .overall-summary{font-size:13px;color:var(--text2);line-height:1.6;margin-top:8px;}
+    .category-list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+    .cat-item{background:var(--surface2);border-radius:10px;padding:12px 14px;}
+    .cat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+    .cat-name{font-size:13px;font-weight:600;}
+    .cat-score{font-size:13px;font-weight:700;}
+    .score-bar{height:5px;background:var(--border);border-radius:3px;margin-bottom:6px;overflow:hidden;}
+    .score-fill{height:100%;border-radius:3px;transition:width 0.8s ease;}
+    .cat-comment{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:4px;}
+    .cat-tip{font-size:11px;color:var(--accent2);line-height:1.4;}
+    .cat-tip::before{content:"💡 ";}
+    .scorecard-footer{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+    .sc-highlight{flex:1;min-width:140px;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.5;}
+    .sc-strength{background:rgba(29,158,117,0.1);border:1px solid rgba(29,158,117,0.2);}
+    .sc-strength strong{color:#1D9E75;display:block;margin-bottom:2px;font-size:11px;}
+    .sc-weakness{background:rgba(186,117,23,0.1);border:1px solid rgba(186,117,23,0.2);}
+    .sc-weakness strong{color:#BA7517;display:block;margin-bottom:2px;font-size:11px;}
+    .restart-link{display:inline-block;margin-top:14px;padding:9px 20px;background:var(--accent);color:white;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s;border:none;font-family:var(--font);}
+    .restart-link:hover{background:var(--accent2);}
+    .scorecard-loading{text-align:center;padding:20px;color:var(--text2);font-size:13px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+    @media(max-width:768px){.sidebar{display:none;}}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html">
+      <div class="logo-icon">🎯</div>
+      <span class="logo-text">Rojgar<span>Sathi</span></span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-np" onclick="setLang('np')">नेपाली</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="sidebar">
+      <div class="sidebar-label" data-en="Menu" data-np="मेनु">Menu</div>
+      <a href="index.html"     class="sidebar-item"><span class="s-icon">💬</span><span data-en="Career Chat"    data-np="क्यारियर च्याट">Career Chat</span></a>
+      <a href="cv.html"        class="sidebar-item"><span class="s-icon">📄</span><span data-en="My CV"         data-np="मेरो CV">My CV</span></a>
+      <a href="jobs.html"      class="sidebar-item"><span class="s-icon">💼</span><span data-en="Job Listings"   data-np="जागिर सूची">Job Listings</span></a>
+      <a href="interview.html" class="sidebar-item active"><span class="s-icon">🎤</span><span data-en="Mock Interview" data-np="अभ्यास अन्तर्वार्ता">Mock Interview</span></a>
+      <div class="sidebar-label" data-en="Your Progress" data-np="तपाईंको प्रगति">Your Progress</div>
+      <div class="progress-card">
+        <div class="progress-title" data-en="Journey" data-np="यात्रा">Journey</div>
+        <div class="progress-step done"><div class="step-dot"></div><span data-en="Career Assessment" data-np="क्यारियर मूल्यांकन">Career Assessment</span></div>
+        <div class="progress-step done"><div class="step-dot"></div><span data-en="Build CV"           data-np="CV बनाउनुस्">Build CV</span></div>
+        <div class="progress-step done"><div class="step-dot"></div><span data-en="Find Jobs"          data-np="जागिर खोज्नुस्">Find Jobs</span></div>
+        <div class="progress-step current"><div class="step-dot"></div><span data-en="Practice Interview" data-np="अन्तर्वार्ता अभ्यास">Practice Interview</span></div>
+      </div>
+    </div>
+
+    <div class="interview-content">
+
+      <!-- SETUP SCREEN — pick a role -->
+      <div class="setup-panel" id="setup-panel">
+        <div class="setup-card">
+          <div class="setup-icon">🎤</div>
+          <h2 class="setup-title" data-en="Mock Interview Practice" data-np="अभ्यास अन्तर्वार्ता">Mock Interview Practice</h2>
+          <p class="setup-sub" data-en="Choose the job role you want to practice for. The AI will ask real interview questions and give you feedback on each answer." data-np="तपाईं कुन जागिरको लागि अभ्यास गर्न चाहनुहुन्छ? AI ले वास्तविक प्रश्नहरू सोध्नेछ र प्रत्येक उत्तरमा प्रतिक्रिया दिनेछ।">
+            Choose the job role you want to practice for. The AI will ask real interview questions and give you feedback on each answer.
+          </p>
+          <input class="role-input" id="role-input" type="text"
+            data-en-placeholder="Type a job role, e.g. Junior Web Developer"
+            data-np-placeholder="जागिरको नाम लेख्नुस्, जस्तै: Junior Web Developer"
+            placeholder="Type a job role, e.g. Junior Web Developer"/>
+          <div class="role-suggestions">
+            <div class="role-chip" onclick="pickRole(this)">Junior Web Developer</div>
+            <div class="role-chip" onclick="pickRole(this)">Graphic Designer</div>
+            <div class="role-chip" onclick="pickRole(this)">Customer Service</div>
+            <div class="role-chip" onclick="pickRole(this)">Data Entry Operator</div>
+            <div class="role-chip" onclick="pickRole(this)">Social Media Manager</div>
+            <div class="role-chip" onclick="pickRole(this)">Accountant</div>
+          </div>
+          <button class="start-btn" onclick="startInterview()" data-en="🚀 Start Interview" data-np="🚀 अन्तर्वार्ता सुरु गर्नुस्">🚀 Start Interview</button>
+        </div>
+      </div>
+
+      <!-- INTERVIEW CHAT — shown during interview -->
+      <div class="interview-chat" id="interview-chat">
+        <div class="interview-header">
+          <div class="interview-role" data-en="Interviewing for: " data-np="अन्तर्वार्ता: ">
+            Interviewing for: <span id="role-display"></span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="question-counter" id="q-counter">Question 1</div>
+            <button class="voice-toggle" id="voice-toggle-btn" onclick="toggleVoiceMode()">
+              🎙️ <span data-en="Voice Mode" data-np="भ्वाइस मोड">Voice Mode</span>
+            </button>
+            <button class="end-btn" onclick="endInterview()" data-en="End Interview" data-np="अन्तर्वार्ता समाप्त">End Interview</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="input-area" id="text-input-area">
+          <div class="input-box">
+            <textarea id="userInput" rows="1"
+              data-en-placeholder="Type your answer..."
+              data-np-placeholder="आफ्नो उत्तर लेख्नुस्..."
+              placeholder="Type your answer..."
+              onkeydown="handleKey(event)"
+              oninput="autoResize(this)">
+            </textarea>
+            <button class="send-btn" id="sendBtn" onclick="sendAnswer()">
+              <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+            </button>
+          </div>
+          <div class="input-hint" id="input-hint">Press Enter to send · Shift+Enter for new line</div>
+        </div>
+
+        <!-- Voice input area — shown when voice mode is on -->
+        <div class="voice-input-area" id="voice-input-area">
+          <div class="speaking-indicator" id="speaking-indicator">
+            <div class="speak-dot"></div>
+            <div class="speak-dot"></div>
+            <div class="speak-dot"></div>
+            <span data-en="AI is speaking..." data-np="AI बोल्दैछ...">AI is speaking...</span>
+          </div>
+          <div class="voice-transcript" id="voice-transcript" data-en="Press the mic to start speaking" data-np="बोल्न माइक थिच्नुस्">
+            Press the mic to start speaking
+          </div>
+          <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">🎙️</button>
+          <div class="voice-status" id="voice-status" data-en="Tap mic to answer" data-np="उत्तर दिन माइक थिच्नुस्">Tap mic to answer</div>
+          <button class="send-transcript-btn" id="send-transcript-btn" onclick="sendTranscript()">
+            <span data-en="Send Answer →" data-np="उत्तर पठाउनुस् →">Send Answer →</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentLang    = 'en';
+    let messages       = [];
+    let isLoading      = false;
+    let questionCount  = 0;
+    let jobRole        = '';
+    const BACKEND      = 'http://localhost:5000';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('rojgar_lang', lang);
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-np').classList.toggle('active', lang === 'np');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const enP = el.getAttribute('data-en-placeholder');
+        const npP = el.getAttribute('data-np-placeholder');
+        if (enP && npP) { el.placeholder = lang === 'en' ? enP : npP; return; }
+        const enT = el.getAttribute('data-en');
+        const npT = el.getAttribute('data-np');
+        if (enT && npT) el.textContent = lang === 'en' ? enT : npT;
+      });
+      document.body.style.fontFamily = lang === 'np' ? "var(--font-nep)" : "var(--font)";
+      // Re-apply role display text
+      if (jobRole) updateRoleDisplay();
+    }
+
+    function updateRoleDisplay() {
+      const prefix = currentLang === 'en' ? 'Interviewing for: ' : 'अन्तर्वार्ता: ';
+      document.querySelector('.interview-role').innerHTML =
+        `${prefix}<span style="color:var(--accent)">${jobRole}</span>`;
+    }
+
+    function pickRole(el) { document.getElementById('role-input').value = el.textContent; }
+
+    function startInterview() {
+      const input = document.getElementById('role-input');
+      jobRole = input.value.trim() || (currentLang === 'en' ? 'General position' : 'सामान्य पद');
+
+      // Check if role was passed from jobs page
+      const savedRole = localStorage.getItem('rojgar_role');
+      if (savedRole && !input.value.trim()) {
+        jobRole = savedRole;
+        localStorage.removeItem('rojgar_role');
+      }
+
+      document.getElementById('setup-panel').style.display  = 'none';
+      document.getElementById('interview-chat').classList.add('active');
+      document.getElementById('role-display').textContent = jobRole;
+      updateRoleDisplay();
+
+      // Start the interview — send empty messages to trigger AI opening
+      sendAnswer(true);
+    }
+
+    async function sendAnswer(isStart = false, voiceText = null) {
+      const input = document.getElementById('userInput');
+      const text  = voiceText || (isStart ? '' : input.value.trim());
+      if (!isStart && !voiceText && (!text || isLoading)) return;
+
+      if (!isStart) {
+        input.value = '';
+        autoResize(input);
+        addMessage('user', text);
+        messages.push({ role: 'user', content: text });
+        questionCount++;
+        updateCounter();
+      }
+
+      showTyping();
+      isLoading = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      try {
+        const res  = await fetch(`${BACKEND}/interview`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages,
+            job_role: jobRole,
+            lang_mode: sessionStorage.getItem('rojgar_lang_mode') || 'both'
+          })
+        });
+        const data = await res.json();
+        hideTyping();
+
+        if (data.error) {
+          addMessage('ai', '⚠️ ' + data.error);
+        } else {
+          const reply = data.reply;
+          const isNepali = /[\u0900-\u097F]/.test(reply);
+          const isFeedback = /\d+\s*\/\s*10|score|feedback|सुझाव|अंक/i.test(reply);
+          addMessage('ai', reply, isNepali, isFeedback);
+          messages.push({ role: 'assistant', content: reply });
+
+          // Speak the reply if voice mode is on
+          if (voiceMode) speakReply(reply);
+
+          // Detect end of interview
+          if (/overall.*score|final.*score|interview.*complete|अन्तिम.*अंक/i.test(reply)) {
+            showScoreCard(reply);
+          }
+        }
+      } catch (e) {
+        hideTyping();
+        addMessage('ai', currentLang === 'en'
+          ? '⚠️ Cannot connect to backend. Make sure it is running on port 5000.'
+          : '⚠️ जडान हुन सकिएन। Backend port 5000 मा चलिरहेको छ भनी जाँच गर्नुस्।');
+      }
+
+      isLoading = false;
+      document.getElementById('sendBtn').disabled = false;
+    }
+
+    function addMessage(role, text, isNepali = false, isFeedback = false) {
+      const c    = document.getElementById('messages');
+      const wrap = document.createElement('div');
+      wrap.className = `message ${role}${isFeedback ? ' feedback' : ''}`;
+
+      const av = document.createElement('div');
+      av.className = `avatar ${role === 'ai' ? 'ai' : 'user-av'}`;
+      av.textContent = role === 'ai' ? '🎤' : '👤';
+
+      const bub = document.createElement('div');
+      bub.className = `bubble${isNepali ? ' nepali' : ''}`;
+
+      if (role === 'ai' || isFeedback) {
+        bub.innerHTML = marked.parse(text, { breaks: true, gfm: true });
+      } else {
+        bub.textContent = text;
+      }
+
+      wrap.appendChild(av);
+      wrap.appendChild(bub);
+      c.appendChild(wrap);
+      c.scrollTop = 99999;
+    }
+
+    function showTyping() {
+      const c = document.getElementById('messages');
+      const t = document.createElement('div');
+      t.className = 'message ai'; t.id = 'typing';
+      t.innerHTML = `<div class="avatar ai">🎤</div>
+        <div class="bubble"><div class="typing-indicator">
+          <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+        </div></div>`;
+      c.appendChild(t); c.scrollTop = 99999;
+    }
+
+    function hideTyping() {
+      const el = document.getElementById('typing');
+      if (el) el.remove();
+    }
+
+    function updateCounter() {
+      const el = document.getElementById('q-counter');
+      el.textContent = currentLang === 'en'
+        ? `Question ${questionCount}`
+        : `प्रश्न ${questionCount}`;
+    }
+
+    function showScoreCard(reply) {
+      const c    = document.getElementById('messages');
+
+      // Show loading state immediately
+      const loading = document.createElement('div');
+      loading.className = 'scorecard';
+      loading.id = 'scorecard-loading';
+      loading.innerHTML = `<div class="scorecard-loading">
+        ⏳ ${currentLang === 'en' ? 'Generating your detailed scorecard...' : 'विस्तृत स्कोरकार्ड बनाउँदैछ...'}
+      </div>`;
+      c.appendChild(loading);
+      c.scrollTop = 99999;
+
+      // Disable input while scorecard loads
+      document.getElementById('sendBtn').disabled = true;
+      document.getElementById('userInput').disabled = true;
+
+      // Call backend for detailed scorecard
+      fetch(`${BACKEND}/scorecard`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages,
+          job_role: jobRole,
+          lang_mode: sessionStorage.getItem('rojgar_lang_mode') || 'both'
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        const el = document.getElementById('scorecard-loading');
+        if (data.scorecard) {
+          el.outerHTML = buildScorecardHTML(data.scorecard);
+          // Animate score bars after render
+          setTimeout(animateScoreBars, 100);
+        } else {
+          el.innerHTML = `<div class="scorecard-loading">⚠️ ${data.error || 'Could not generate scorecard.'}</div>`;
+        }
+        document.getElementById('messages').scrollTop = 99999;
+      })
+      .catch(() => {
+        const el = document.getElementById('scorecard-loading');
+        if (el) el.innerHTML = `<div class="scorecard-loading">⚠️ ${currentLang === 'en' ? 'Could not generate scorecard.' : 'स्कोरकार्ड बनाउन सकिएन।'}</div>`;
+      });
+    }
+
+    function buildScorecardHTML(sc) {
+      const overall  = sc.overall || {};
+      const cats     = sc.categories || [];
+      const verdict  = overall.verdict || 'Good';
+      const vClass   = verdict === 'Excellent' ? 'excellent' : verdict === 'Good' ? 'good' : verdict === 'Needs Improvement' ? 'needs' : 'not';
+
+      const catsHTML = cats.map(cat => {
+        const pct   = (cat.score / 10) * 100;
+        const color = cat.score >= 8 ? '#1D9E75' : cat.score >= 6 ? '#378ADD' : cat.score >= 4 ? '#BA7517' : '#e24b4a';
+        return `
+          <div class="cat-item">
+            <div class="cat-header">
+              <span class="cat-name">${cat.name}</span>
+              <span class="cat-score" style="color:${color}">${cat.score}/10</span>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" data-width="${pct}" style="width:0%;background:${color}"></div>
+            </div>
+            <div class="cat-comment">${cat.comment || ''}</div>
+            ${cat.tip ? `<div class="cat-tip">${cat.tip}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      return `<div class="scorecard">
+        <div class="scorecard-header">
+          <span class="scorecard-title">🏆 ${currentLang === 'en' ? 'Interview Scorecard' : 'अन्तर्वार्ता स्कोरकार्ड'}</span>
+          <span class="verdict-badge verdict-${vClass}">${verdict}</span>
+        </div>
+        <div class="overall-score">
+          <div>
+            <span class="overall-num">${overall.score || '?'}</span>
+            <span class="overall-den">/10</span>
+          </div>
+          <div class="overall-summary">${overall.summary || ''}</div>
+        </div>
+        <div class="category-list">${catsHTML}</div>
+        <div class="scorecard-footer">
+          ${overall.strongest ? `<div class="sc-highlight sc-strength"><strong>💪 ${currentLang === 'en' ? 'Strongest' : 'सबभन्दा राम्रो'}</strong>${overall.strongest}</div>` : ''}
+          ${overall.weakest  ? `<div class="sc-highlight sc-weakness"><strong>🎯 ${currentLang === 'en' ? 'Work on this' : 'सुधार गर्नुस्'}</strong>${overall.weakest}</div>`  : ''}
+        </div>
+        <button class="restart-link" onclick="window.location.href='interview.html'">
+          ${currentLang === 'en' ? '↺ Practice Again' : '↺ फेरि अभ्यास गर्नुस्'}
+        </button>
+      </div>`;
+    }
+
+    function animateScoreBars() {
+      document.querySelectorAll('.score-fill').forEach(bar => {
+        const target = bar.getAttribute('data-width');
+        bar.style.width = target + '%';
+      });
+    }
+
+    function endInterview() {
+      if (confirm(currentLang === 'en'
+        ? 'End the interview? Your progress will be lost.'
+        : 'अन्तर्वार्ता समाप्त गर्ने? तपाईंको प्रगति हराउनेछ।')) {
+        window.location.href = 'interview.html';
+      }
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAnswer(); }
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    // ============================================================
+    // VOICE MODE
+    // ============================================================
+    let voiceMode      = false;
+    let mediaRecorder  = null;
+    let audioChunks    = [];
+    let isRecording    = false;
+    let currentAudio   = null; // currently playing audio
+
+    // Toggle between text and voice mode
+    function toggleVoiceMode() {
+      voiceMode = !voiceMode;
+      const btn       = document.getElementById('voice-toggle-btn');
+      const textArea  = document.getElementById('text-input-area');
+      const voiceArea = document.getElementById('voice-input-area');
+
+      if (voiceMode) {
+        btn.classList.add('on');
+        textArea.style.display  = 'none';
+        voiceArea.classList.add('active');
+        setVoiceStatus(currentLang === 'en' ? 'Voice mode on — tap mic after AI speaks' : 'भ्वाइस मोड चालु — AI बोलिसकेपछि माइक थिच्नुस्');
+      } else {
+        btn.classList.remove('on');
+        textArea.style.display  = 'block';
+        voiceArea.classList.remove('active');
+        // Stop any recording or playing
+        stopRecording();
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      }
+    }
+
+    // Called after AI reply — if voice mode on, speak the reply
+    async function speakReply(text) {
+      if (!voiceMode) return;
+
+      // Strip markdown for TTS — remove **, ##, bullets etc.
+      const clean = text
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/#{1,3}\s/g, '')
+        .replace(/^[-*]\s/gm, '')
+        .replace(/\n+/g, ' ')
+        .trim();
+
+      showSpeaking(true);
+      setMicEnabled(false);
+
+      try {
+        const res = await fetch(`${BACKEND}/tts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: clean,
+            lang_mode: sessionStorage.getItem('rojgar_lang_mode') || 'en'
+          })
+        });
+
+        if (!res.ok) throw new Error('TTS failed');
+
+        const blob = await res.blob();
+        const url  = URL.createObjectURL(blob);
+        currentAudio = new Audio(url);
+
+        currentAudio.onended = () => {
+          showSpeaking(false);
+          setMicEnabled(true);
+          setVoiceStatus(currentLang === 'en' ? 'Your turn — tap mic to answer' : 'तपाईंको पालो — माइक थिच्नुस्');
+          URL.revokeObjectURL(url);
+        };
+
+        currentAudio.onerror = () => {
+          showSpeaking(false);
+          setMicEnabled(true);
+        };
+
+        await currentAudio.play();
+
+      } catch (e) {
+        showSpeaking(false);
+        setMicEnabled(true);
+        setVoiceStatus(currentLang === 'en' ? 'Could not play audio. Check your connection.' : 'अडियो बजाउन सकिएन।');
+      }
+    }
+
+    // Start/stop mic recording
+    async function toggleRecording() {
+      if (isRecording) {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    }
+
+    async function startRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks  = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = async () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          stream.getTracks().forEach(t => t.stop()); // release mic
+          await transcribeAudio(blob);
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+
+        // Update UI
+        document.getElementById('mic-btn').classList.add('recording');
+        document.getElementById('mic-btn').textContent = '⏹️';
+        setVoiceStatus(currentLang === 'en' ? 'Recording... tap to stop' : 'रेकर्ड गर्दैछ... रोक्न थिच्नुस्');
+        document.getElementById('voice-transcript').textContent =
+          currentLang === 'en' ? 'Listening...' : 'सुन्दैछ...';
+
+      } catch (e) {
+        setVoiceStatus(currentLang === 'en'
+          ? '⚠️ Microphone access denied. Please allow mic access in your browser.'
+          : '⚠️ माइक्रोफोन अनुमति दिनुस्।');
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      document.getElementById('mic-btn').classList.remove('recording');
+      document.getElementById('mic-btn').textContent = '🎙️';
+    }
+
+    // Send audio to backend STT route
+    async function transcribeAudio(blob) {
+      setVoiceStatus(currentLang === 'en' ? 'Transcribing...' : 'टेक्स्टमा बदल्दैछ...');
+      setMicEnabled(false);
+
+      try {
+        const formData = new FormData();
+        formData.append('audio', blob, 'audio.webm');
+
+        const res  = await fetch(`${BACKEND}/stt`, {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.text && data.text.trim()) {
+          // Show transcript and send button
+          document.getElementById('voice-transcript').textContent = data.text;
+          document.getElementById('send-transcript-btn').style.display = 'inline-block';
+          setVoiceStatus(currentLang === 'en' ? 'Review your answer, then send' : 'उत्तर जाँच गर्नुस् र पठाउनुस्');
+          setMicEnabled(true);
+        } else {
+          document.getElementById('voice-transcript').textContent =
+            currentLang === 'en' ? 'Could not hear clearly. Try again.' : 'स्पष्ट सुनिएन। फेरि प्रयास गर्नुस्।';
+          setMicEnabled(true);
+          setVoiceStatus(currentLang === 'en' ? 'Tap mic to try again' : 'फेरि प्रयास गर्न माइक थिच्नुस्');
+        }
+      } catch (e) {
+        setVoiceStatus(currentLang === 'en' ? '⚠️ Transcription failed.' : '⚠️ ट्रान्सक्रिप्शन असफल।');
+        setMicEnabled(true);
+      }
+    }
+
+    // Send the transcribed text as the answer
+    function sendTranscript() {
+      const text = document.getElementById('voice-transcript').textContent;
+      if (!text || text === 'Press the mic to start speaking') return;
+
+      // Reset voice UI
+      document.getElementById('voice-transcript').textContent =
+        currentLang === 'en' ? 'Press the mic to start speaking' : 'बोल्न माइक थिच्नुस्';
+      document.getElementById('send-transcript-btn').style.display = 'none';
+      setVoiceStatus(currentLang === 'en' ? 'Sending...' : 'पठाउँदैछ...');
+
+      // Send as regular answer — voice or text same pipeline
+      sendAnswer(false, text);
+    }
+
+    // Helper: enable/disable mic button
+    function setMicEnabled(enabled) {
+      const btn = document.getElementById('mic-btn');
+      if (enabled) {
+        btn.classList.remove('disabled');
+        btn.disabled = false;
+      } else {
+        btn.classList.add('disabled');
+        btn.disabled = true;
+      }
+    }
+
+    // Helper: show/hide speaking indicator
+    function showSpeaking(show) {
+      document.getElementById('speaking-indicator').classList.toggle('active', show);
+    }
+
+    // Helper: update voice status text
+    function setVoiceStatus(text) {
+      document.getElementById('voice-status').textContent = text;
+    }
+
+    // Check if coming from jobs page with a role pre-selected
+    window.onload = () => {
+      const savedRole = localStorage.getItem('rojgar_role');
+      if (savedRole) document.getElementById('role-input').value = savedRole;
+    };
+  
+    function newPerson() {
+      const msg = 'Start fresh for a new person? This will clear all saved data.';
+      if (!confirm(msg)) return;
+      sessionStorage.removeItem('rojgar_messages');
+      sessionStorage.removeItem('rojgar_lang_mode');
+      localStorage.removeItem('rojgar_chat');
+      localStorage.removeItem('rojgar_form');
+      window.location.href = 'welcome.html';
+    }
+
+    // Load saved language on page open
+    const savedLang = localStorage.getItem('rojgar_lang') || 'en';
+    if (savedLang !== 'en') setLang(savedLang);
+  </script>
+</body>
+</html>

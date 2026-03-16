@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RojgarSathi — Job Listings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Nepali&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#0f0f11;--surface:#1a1a1f;--surface2:#222228;--border:#2e2e38;--accent:#e8622a;--accent2:#f0954a;--text:#f0ede8;--text2:#9b9890;--text3:#5a5856;--radius:14px;--font:'Plus Jakarta Sans',sans-serif;--font-nep:'Tiro Devanagari Nepali',serif;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:60px;border-bottom:1px solid var(--border);background:var(--bg);flex-shrink:0;}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+    .logo-text{font-size:17px;font-weight:700;color:var(--text);}
+    .logo-text span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .lang-toggle{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:3px;gap:2px;}
+    .lang-btn{padding:5px 14px;border-radius:25px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text2);font-family:var(--font);}
+    .lang-btn.active{background:var(--accent);color:white;}
+    .nav-btn{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.2s;}
+    .nav-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .nav-btn.active-page{border-color:var(--accent);color:var(--accent);}
+    .main{display:flex;flex:1;overflow:hidden;}
+    .sidebar{width:210px;border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+    .sidebar-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);padding:0 8px;margin:10px 0 4px;}
+    .sidebar-label:first-child{margin-top:0;}
+    .sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:1px solid transparent;text-decoration:none;transition:all 0.15s;}
+    .sidebar-item:hover{background:var(--surface2);color:var(--text);}
+    .sidebar-item.active{background:var(--surface2);border-color:var(--border);color:var(--text);}
+    .s-icon{font-size:15px;}
+    .progress-card{margin-top:auto;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+    .progress-title{font-size:10px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;}
+    .progress-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);margin-bottom:7px;}
+    .progress-step.done{color:var(--accent2);}
+    .progress-step.current{color:var(--text);font-weight:600;}
+    .step-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;}
+    .progress-step.done .step-dot{background:var(--accent);}
+    .progress-step.current .step-dot{background:var(--accent);box-shadow:0 0 6px var(--accent);}
+    .new-person-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text3);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.15s;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .new-person-btn:hover {
+      background: rgba(226,75,74,0.1);
+      border-color: rgba(226,75,74,0.3);
+      color: #e24b4a;
+    }
+
+    /* JOBS CONTENT */
+    .jobs-content{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+    /* Search + filter bar */
+    .search-bar{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-shrink:0;flex-wrap:wrap;}
+    .search-input{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 14px;font-size:13px;color:var(--text);font-family:var(--font);outline:none;transition:border-color 0.2s;}
+    .search-input:focus{border-color:var(--accent);}
+    .search-input::placeholder{color:var(--text3);}
+    .filter-btn{padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s;white-space:nowrap;}
+    .filter-btn:hover,.filter-btn.active{background:var(--accent);color:white;border-color:var(--accent);}
+    .filter-btn.match-active{background:var(--surface2);border-color:#1D9E75;color:#1D9E75;}
+    .filter-btn.match-active:hover{background:#1D9E75;color:white;}
+    .jobs-count{font-size:12px;color:var(--text3);white-space:nowrap;}
+    .salary-row{display:flex;align-items:center;gap:8px;padding:10px 24px;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;background:var(--surface);}
+    .salary-label{font-size:12px;color:var(--text2);white-space:nowrap;}
+    .salary-slider{flex:1;min-width:120px;max-width:200px;accent-color:var(--accent);}
+    .salary-val{font-size:12px;font-weight:600;color:var(--accent2);min-width:80px;}
+    .match-banner{margin:12px 24px 0;padding:10px 14px;background:rgba(29,158,117,0.1);border:1px solid rgba(29,158,117,0.3);border-radius:10px;font-size:13px;color:#1D9E75;display:none;}
+    .match-banner.visible{display:block;}
+    .match-score{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px;background:rgba(29,158,117,0.2);color:#1D9E75;margin-left:6px;vertical-align:middle;}
+
+    /* Jobs grid */
+    .jobs-grid{flex:1;overflow-y:auto;padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-content:start;}
+    .jobs-grid::-webkit-scrollbar{width:4px;}
+    .jobs-grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+    /* Job card */
+    .job-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:all 0.2s;animation:fadeUp 0.3s ease;}
+    .job-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .job-card.matched{border-color:rgba(29,158,117,0.4);background:rgba(29,158,117,0.04);}
+    .job-card.matched:hover{border-color:#1D9E75;}
+    .job-type-badge.remote{background:rgba(55,138,221,0.15);color:#378ADD;}
+    .job-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+    .job-type-badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--text3);}
+    .job-type-badge.fulltime{background:rgba(29,158,117,0.15);color:#1D9E75;}
+    .job-type-badge.internship{background:rgba(232,98,42,0.15);color:var(--accent);}
+    .job-title{font-size:15px;font-weight:600;margin-bottom:4px;line-height:1.3;}
+    .job-company{font-size:13px;color:var(--text2);margin-bottom:8px;}
+    .job-location{font-size:12px;color:var(--text3);margin-bottom:10px;}
+    .job-salary{font-size:13px;font-weight:600;color:var(--accent2);margin-bottom:12px;}
+    .job-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+    .job-tag{font-size:11px;padding:3px 8px;border-radius:5px;background:var(--surface2);color:var(--text2);}
+    .apply-btn{width:100%;padding:8px;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .apply-btn:hover{background:var(--accent);color:white;border-color:var(--accent);}
+
+    .loading{text-align:center;padding:60px;color:var(--text3);font-size:14px;}
+    .empty-state{text-align:center;padding:60px;color:var(--text3);}
+    .empty-state .e-icon{font-size:36px;margin-bottom:12px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:768px){.sidebar{display:none;}}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html">
+      <div class="logo-icon">🎯</div>
+      <span class="logo-text">Rojgar<span>Sathi</span></span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-np" onclick="setLang('np')">नेपाली</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="sidebar">
+      <div class="sidebar-label" data-en="Menu" data-np="मेनु">Menu</div>
+      <a href="index.html"     class="sidebar-item"><span class="s-icon">💬</span><span data-en="Career Chat"    data-np="क्यारियर च्याट">Career Chat</span></a>
+      <a href="cv.html"        class="sidebar-item"><span class="s-icon">📄</span><span data-en="My CV"         data-np="मेरो CV">My CV</span></a>
+      <a href="jobs.html"      class="sidebar-item active"><span class="s-icon">💼</span><span data-en="Job Listings"   data-np="जागिर सूची">Job Listings</span></a>
+      <a href="interview.html" class="sidebar-item"><span class="s-icon">🎤</span><span data-en="Mock Interview" data-np="अभ्यास अन्तर्वार्ता">Mock Interview</span></a>
+      <div class="sidebar-label" data-en="Your Progress" data-np="तपाईंको प्रगति">Your Progress</div>
+      <div class="progress-card">
+        <div class="progress-title" data-en="Journey" data-np="यात्रा">Journey</div>
+        <div class="progress-step done"><div class="step-dot"></div><span data-en="Career Assessment" data-np="क्यारियर मूल्यांकन">Career Assessment</span></div>
+        <div class="progress-step done"><div class="step-dot"></div><span data-en="Build CV"           data-np="CV बनाउनुस्">Build CV</span></div>
+        <div class="progress-step current"><div class="step-dot"></div><span data-en="Find Jobs"        data-np="जागिर खोज्नुस्">Find Jobs</span></div>
+        <div class="progress-step"><div class="step-dot"></div><span data-en="Practice Interview" data-np="अन्तर्वार्ता अभ्यास">Practice Interview</span></div>
+      </div>
+    </div>
+
+    <div class="jobs-content">
+      <!-- Search + filters -->
+      <!-- Match banner -->
+      <div class="match-banner" id="match-banner">
+        ✨ <span id="match-banner-text">Showing jobs matched to your skills from the chat</span>
+      </div>
+
+      <div class="search-bar">
+        <input class="search-input" id="search-input" type="text"
+          data-en-placeholder="🔍 Search jobs, companies, skills..."
+          data-np-placeholder="🔍 जागिर, कम्पनी, सीप खोज्नुस्..."
+          placeholder="🔍 Search jobs, companies, skills..."
+          oninput="filterJobs()"/>
+        <button class="filter-btn active" id="f-all"   onclick="setFilter('all',this)"       data-en="All"       data-np="सबै">All</button>
+        <button class="filter-btn"        id="f-match" onclick="setFilter('match',this)"     data-en="✨ For You" data-np="✨ तपाईंको लागि" style="display:none">✨ For You</button>
+        <button class="filter-btn"        id="f-it"    onclick="setFilter('IT',this)"        data-en="IT"        data-np="IT">IT</button>
+        <button class="filter-btn"        id="f-fin"   onclick="setFilter('Finance',this)"   data-en="Finance"   data-np="वित्त">Finance</button>
+        <button class="filter-btn"        id="f-des"   onclick="setFilter('Design',this)"    data-en="Design"    data-np="डिजाइन">Design</button>
+        <button class="filter-btn"        id="f-mkt"   onclick="setFilter('Marketing',this)" data-en="Marketing" data-np="मार्केटिङ">Marketing</button>
+        <span class="jobs-count" id="jobs-count"></span>
+      </div>
+
+      <!-- Salary range filter -->
+      <div class="salary-row">
+        <span class="salary-label" data-en="Min salary:" data-np="न्यूनतम तलब:">Min salary:</span>
+        <input class="salary-slider" type="range" id="salary-slider"
+          min="0" max="70000" step="5000" value="0"
+          oninput="onSalaryChange(this.value)"/>
+        <span class="salary-val" id="salary-display">Any</span>
+      </div>
+
+      <div class="jobs-grid" id="jobs-grid">
+        <div class="loading" data-en="Loading jobs..." data-np="जागिरहरू लोड हुँदैछन्...">Loading jobs...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang  = 'en';
+    let allJobs      = [];
+    let activeFilter = 'all';
+    let minSalary    = 0;
+    let matchedIds   = new Set(); // job IDs that match user's chat skills
+    const BACKEND    = 'http://localhost:5000';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('rojgar_lang', lang);
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-np').classList.toggle('active', lang === 'np');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const enP = el.getAttribute('data-en-placeholder');
+        const npP = el.getAttribute('data-np-placeholder');
+        if (enP && npP) { el.placeholder = lang === 'en' ? enP : npP; return; }
+        const enT = el.getAttribute('data-en');
+        const npT = el.getAttribute('data-np');
+        if (enT && npT) el.textContent = lang === 'en' ? enT : npT;
+      });
+      document.body.style.fontFamily = lang === 'np' ? "var(--font-nep)" : "var(--font)";
+      renderJobs(getFilteredJobs());
+    }
+
+    // ---- SKILL MATCHING FROM CHAT ----
+    // Reads the chat history from sessionStorage, extracts skill keywords,
+    // and scores each job based on how many keywords match
+    function extractSkillsFromChat() {
+      const saved = sessionStorage.getItem('rojgar_messages');
+      if (!saved) return [];
+      const msgs = JSON.parse(saved);
+      // Combine all user messages into one text blob
+      const userText = msgs
+        .filter(m => m.role === 'user')
+        .map(m => m.content.toLowerCase())
+        .join(' ');
+      return userText;
+    }
+
+    function computeMatches() {
+      const chatText = extractSkillsFromChat();
+      if (!chatText) return;
+
+      matchedIds = new Set();
+      allJobs.forEach(job => {
+        const keywords = job.keywords || [];
+        const score = keywords.filter(k => chatText.includes(k.toLowerCase())).length;
+        if (score >= 1) {
+          matchedIds.add(job.id);
+          job._matchScore = score;
+        } else {
+          job._matchScore = 0;
+        }
+      });
+
+      // Show "For You" tab if we found matches
+      if (matchedIds.size > 0) {
+        const matchBtn = document.getElementById('f-match');
+        matchBtn.style.display = 'inline-block';
+        matchBtn.textContent = currentLang === 'en'
+          ? `✨ For You (${matchedIds.size})`
+          : `✨ तपाईंको लागि (${matchedIds.size})`;
+
+        // Show match banner
+        const banner = document.getElementById('match-banner');
+        banner.classList.add('visible');
+        document.getElementById('match-banner-text').textContent = currentLang === 'en'
+          ? `We found ${matchedIds.size} jobs that match your skills from the chat. Check the "For You" tab!`
+          : `च्याटबाट तपाईंको सीप अनुसार ${matchedIds.size} जागिर फेला पर्यो। "तपाईंको लागि" ट्याब हेर्नुस्!`;
+      }
+    }
+
+    // ---- SALARY FILTER ----
+    function onSalaryChange(val) {
+      minSalary = parseInt(val);
+      const display = document.getElementById('salary-display');
+      display.textContent = minSalary === 0
+        ? (currentLang === 'en' ? 'Any' : 'जुनसुकै')
+        : `Rs. ${minSalary.toLocaleString()}+`;
+      filterJobs();
+    }
+
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterJobs();
+    }
+
+    function getFilteredJobs() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      return allJobs
+        .filter(j => {
+          // Category filter
+          if (activeFilter === 'match') return matchedIds.has(j.id);
+          if (activeFilter !== 'all' && j.category !== activeFilter) return false;
+
+          // Salary filter — job's max salary must be >= minSalary
+          if (minSalary > 0 && (j.salary_max || 0) < minSalary) return false;
+
+          // Search filter
+          if (q) {
+            const haystack = [j.title, j.company, j.description, ...(j.requirements||[]), ...(j.keywords||[])].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        })
+        // Sort matched jobs first (by match score desc), then by posted date
+        .sort((a, b) => (b._matchScore || 0) - (a._matchScore || 0));
+    }
+
+    function filterJobs() { renderJobs(getFilteredJobs()); }
+
+    function renderJobs(jobs) {
+      const grid  = document.getElementById('jobs-grid');
+      const count = document.getElementById('jobs-count');
+      count.textContent = currentLang === 'en'
+        ? `${jobs.length} jobs found`
+        : `${jobs.length} जागिर फेला पर्यो`;
+
+      if (!jobs.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+          <div class="e-icon">🔍</div>
+          <p>${currentLang === 'en' ? 'No jobs found. Try a different search or filter.' : 'कुनै जागिर फेला परेन। अर्को खोज प्रयास गर्नुस्।'}</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = jobs.map(j => {
+        const isMatch  = matchedIds.has(j.id);
+        const matchBadge = isMatch
+          ? `<span class="match-score">✨ ${currentLang === 'en' ? 'Matches your skills' : 'तपाईंको सीप अनुकूल'}</span>`
+          : '';
+        return `
+          <div class="job-card${isMatch ? ' matched' : ''}">
+            <div class="job-card-top">
+              <div>${matchBadge}</div>
+              <span class="job-type-badge ${j.type === 'Full-time' ? 'fulltime' : j.type === 'Remote' ? 'remote' : 'internship'}">
+                ${j.type}
+              </span>
+            </div>
+            <div class="job-title">${j.title}</div>
+            <div class="job-company">🏢 ${j.company}</div>
+            <div class="job-location">📍 ${j.location}</div>
+            <div class="job-salary">💰 ${j.salary}</div>
+            <div class="job-tags">
+              ${(j.requirements||[]).slice(0,3).map(r => `<span class="job-tag">${r}</span>`).join('')}
+            </div>
+            <button class="apply-btn" onclick="applyJob('${j.title.replace(/'/g, "\\'")}')">
+              ${currentLang === 'en' ? 'Practice Interview for this role →' : 'यो भूमिकाको लागि अन्तर्वार्ता अभ्यास →'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function applyJob(title) {
+      localStorage.setItem('rojgar_role', title);
+      window.location.href = 'interview.html';
+    }
+
+    async function loadJobs() {
+      try {
+        const res  = await fetch(`${BACKEND}/jobs`);
+        const data = await res.json();
+        allJobs = data.jobs || [];
+        // Compute skill matches from chat before rendering
+        computeMatches();
+        renderJobs(getFilteredJobs());
+      } catch (e) {
+        document.getElementById('jobs-grid').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <div class="e-icon">⚠️</div>
+            <p>${currentLang === 'en'
+              ? 'Cannot load jobs. Make sure backend is running on port 5000.'
+              : 'जागिरहरू लोड हुन सकेन। Backend चलिरहेको छ भनी जाँच गर्नुस्।'}</p>
+          </div>`;
+      }
+    }
+
+    loadJobs();
+  
+    function newPerson() {
+      const msg = 'Start fresh for a new person? This will clear all saved data.';
+      if (!confirm(msg)) return;
+      sessionStorage.removeItem('rojgar_messages');
+      sessionStorage.removeItem('rojgar_lang_mode');
+      localStorage.removeItem('rojgar_chat');
+      localStorage.removeItem('rojgar_form');
+      window.location.href = 'welcome.html';
+    }
+
+    // Load saved language on page open
+    const savedLang = localStorage.getItem('rojgar_lang') || 'en';
+    if (savedLang !== 'en') setLang(savedLang);
+  </script>
+</body>
+</html>

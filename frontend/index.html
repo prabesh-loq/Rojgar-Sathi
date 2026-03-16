@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RojgarSathi — Your Career Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Nepali&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <style>
+    :root {
+      --bg:       #0f0f11;
+      --surface:  #1a1a1f;
+      --surface2: #222228;
+      --border:   #2e2e38;
+      --accent:   #e8622a;
+      --accent2:  #f0954a;
+      --text:     #f0ede8;
+      --text2:    #9b9890;
+      --text3:    #5a5856;
+      --radius:   14px;
+      --font:     'Plus Jakarta Sans', sans-serif;
+      --font-nep: 'Tiro Devanagari Nepali', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ---- NAVBAR ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 60px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .logo-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 5px 14px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+      color: var(--text2);
+      font-family: var(--font);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .nav-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text2);
+      cursor: pointer;
+      font-family: var(--font);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---- MAIN 3-COLUMN LAYOUT ---- */
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ---- LEFT SIDEBAR ---- */
+    .sidebar {
+      width: 210px;
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text3);
+      padding: 0 8px;
+      margin: 10px 0 4px;
+    }
+
+    .sidebar-label:first-child { margin-top: 0; }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text2);
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .sidebar-item:hover { background: var(--surface2); color: var(--text); }
+    .sidebar-item.active { background: var(--surface2); border-color: var(--border); color: var(--text); }
+    .sidebar-item .s-icon { font-size: 15px; }
+
+    .progress-card {
+      margin-top: auto;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .progress-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 7px;
+    }
+
+    .progress-step.done    { color: var(--accent2); }
+    .progress-step.current { color: var(--text); font-weight: 600; }
+
+    .step-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .progress-step.done .step-dot    { background: var(--accent); }
+    .progress-step.current .step-dot { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+    .new-person-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text3);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.15s;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .new-person-btn:hover {
+      background: rgba(226,75,74,0.1);
+      border-color: rgba(226,75,74,0.3);
+      color: #e24b4a;
+    }
+
+    /* ---- CHAT AREA ---- */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .messages::-webkit-scrollbar { width: 4px; }
+    .messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* Welcome screen */
+    .welcome {
+      text-align: center;
+      padding: 48px 20px;
+      max-width: 500px;
+      margin: 0 auto;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .welcome-emoji { font-size: 44px; margin-bottom: 16px; }
+
+    .welcome h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .suggestion-chip {
+      padding: 9px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      font-size: 13px;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font);
+      text-align: left;
+    }
+
+    .suggestion-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Message bubbles */
+    .message {
+      display: flex;
+      gap: 10px;
+      animation: fadeUp 0.3s ease;
+      max-width: 78%;
+    }
+
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .avatar.ai   { background: var(--surface2); border: 1px solid var(--border); }
+    .avatar.user-av { background: var(--accent); }
+
+    .bubble {
+      padding: 11px 15px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .bubble.nepali { font-family: var(--font-nep); font-size: 15px; }
+
+    /* Markdown rendering inside AI bubbles */
+    .message.ai .bubble p { margin: 0 0 8px; line-height: 1.7; }
+    .message.ai .bubble p:last-child { margin-bottom: 0; }
+    .message.ai .bubble strong { font-weight: 600; color: var(--text); }
+    .message.ai .bubble em { font-style: italic; color: var(--text2); }
+    .message.ai .bubble ul, .message.ai .bubble ol { margin: 6px 0 10px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .message.ai .bubble li { line-height: 1.6; }
+    .message.ai .bubble h1, .message.ai .bubble h2, .message.ai .bubble h3 {
+      font-weight: 600; margin: 10px 0 6px; color: var(--text);
+    }
+    .message.ai .bubble h1 { font-size: 16px; }
+    .message.ai .bubble h2 { font-size: 15px; }
+    .message.ai .bubble h3 { font-size: 14px; color: var(--accent2); }
+    .message.ai .bubble code {
+      background: var(--surface2); padding: 2px 6px; border-radius: 4px;
+      font-family: var(--font-mono, monospace); font-size: 12px; color: var(--accent2);
+    }
+    .message.ai .bubble pre {
+      background: var(--surface2); padding: 10px 12px; border-radius: 8px;
+      overflow-x: auto; margin: 8px 0;
+    }
+    .message.ai .bubble pre code { background: none; padding: 0; color: var(--text2); font-size: 12px; }
+    .message.ai .bubble hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+    .message.ai .bubble blockquote {
+      border-left: 3px solid var(--accent); padding-left: 10px;
+      color: var(--text2); margin: 8px 0; font-style: italic;
+    }
+    /* Job suggestion cards inside AI replies */
+    .message.ai .bubble .job-suggestion {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin: 6px 0;
+    }
+
+    .message.ai .bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    .message.user .bubble {
+      background: var(--accent);
+      border-top-right-radius: 4px;
+      color: white;
+    }
+
+    /* Typing dots */
+    .typing-indicator { display: flex; align-items: center; gap: 4px; padding: 6px 2px; }
+
+    .typing-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--text3);
+      animation: bounce 1.2s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* ---- INPUT AREA ---- */
+    .input-area {
+      padding: 14px 24px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus-within { border-color: var(--accent); }
+
+    #userInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: var(--text);
+      font-family: var(--font);
+      resize: none;
+      min-height: 22px;
+      max-height: 120px;
+      line-height: 1.5;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      box-sizing: border-box;
+      display: block;
+    }
+
+    #userInput::placeholder { color: var(--text3); }
+
+    .send-btn {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .send-btn:hover  { background: var(--accent2); transform: scale(1.05); }
+    .send-btn:disabled { background: var(--surface2); cursor: not-allowed; transform: none; }
+    .send-btn svg { width: 16px; height: 16px; fill: white; }
+
+    .input-hint { font-size: 11px; color: var(--text3); margin-top: 6px; padding: 0 4px; }
+
+    /* ---- RIGHT PANEL ---- */
+    .right-panel {
+      width: 230px;
+      border-left: 1px solid var(--border);
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text3);
+      margin-bottom: 12px;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .job-card:hover { border-color: var(--accent); }
+    .job-title   { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+    .job-company { font-size: 11px; color: var(--text2); margin-bottom: 5px; }
+    .job-salary  { font-size: 11px; color: var(--accent2); font-weight: 500; }
+
+    .empty-panel { text-align: center; padding: 28px 8px; color: var(--text3); font-size: 12px; line-height: 1.6; }
+    .empty-panel .ep-icon { font-size: 26px; margin-bottom: 8px; }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30%           { transform: translateY(-5px); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar, .right-panel { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-icon">🎯</div>
+      <span class="logo-text">Rojgar<span>Sathi</span></span>
+    </a>
+    <div class="nav-right">
+      <!-- Language toggle top-right -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-np" onclick="setLang('np')">नेपाली</button>
+      </div>
+      <a href="dashboard.html" class="nav-btn" style="background:rgba(232,98,42,0.08);border-color:rgba(232,98,42,0.3);color:var(--accent2);" data-en="📊 Dashboard" data-np="📊 ड्यासबोर्ड">📊 Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-label" data-en="Menu" data-np="मेनु">Menu</div>
+      <a href="index.html" class="sidebar-item active">
+        <span class="s-icon">💬</span>
+        <span data-en="Career Chat" data-np="क्यारियर च्याट">Career Chat</span>
+      </a>
+      <a href="cv.html" class="sidebar-item">
+        <span class="s-icon">📄</span>
+        <span data-en="My CV" data-np="मेरो CV">My CV</span>
+      </a>
+      <a href="jobs.html" class="sidebar-item">
+        <span class="s-icon">💼</span>
+        <span data-en="Job Listings" data-np="जागिर सूची">Job Listings</span>
+      </a>
+      <a href="interview.html" class="sidebar-item">
+        <span class="s-icon">🎤</span>
+        <span data-en="Mock Interview" data-np="अभ्यास अन्तर्वार्ता">Mock Interview</span>
+      </a>
+
+      <div class="sidebar-label" data-en="Your Progress" data-np="तपाईंको प्रगति">Your Progress</div>
+      <div class="progress-card">
+        <div class="progress-title" data-en="Journey" data-np="यात्रा">Journey</div>
+        <div class="progress-step current" id="step-chat">
+          <div class="step-dot"></div>
+          <span data-en="Career Assessment" data-np="क्यारियर मूल्यांकन">Career Assessment</span>
+        </div>
+        <div class="progress-step" id="step-cv">
+          <div class="step-dot"></div>
+          <span data-en="Build CV" data-np="CV बनाउनुस्">Build CV</span>
+        </div>
+        <div class="progress-step" id="step-jobs">
+          <div class="step-dot"></div>
+          <span data-en="Find Jobs" data-np="जागिर खोज्नुस्">Find Jobs</span>
+        </div>
+        <div class="progress-step" id="step-interview">
+          <div class="step-dot"></div>
+          <span data-en="Practice Interview" data-np="अन्तर्वार्ता अभ्यास">Practice Interview</span>
+        </div>
+      </div>
+
+      <!-- New Person button — clears everything for a fresh start -->
+      <button class="new-person-btn" onclick="newPerson()">
+        <span>🔄</span>
+        <span data-en="New Person" data-np="नयाँ व्यक्ति">New Person</span>
+      </button>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-area">
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-emoji">🎯</div>
+          <h2 id="welcome-title">Find Your Right Career Path</h2>
+          <p id="welcome-desc">Tell me about yourself — your education, skills, and what kind of work interests you. I'll help you find the right job in Kathmandu.</p>
+          <div class="suggestions">
+            <div class="suggestion-chip" onclick="sendSuggestion(this)"
+              data-en="I just finished my +2 and need a job"
+              data-np="मैले भर्खर +२ सकेँ र जागिर चाहियो">
+              I just finished my +2 and need a job
+            </div>
+            <div class="suggestion-chip" onclick="sendSuggestion(this)"
+              data-en="I want a job in IT sector"
+              data-np="मलाई IT क्षेत्रमा जागिर चाहियो">
+              I want a job in IT sector
+            </div>
+            <div class="suggestion-chip" onclick="sendSuggestion(this)"
+              data-en="Help me find a job that matches my skills"
+              data-np="मेरो सीप अनुसार जागिर खोज्न मद्दत गर्नुस्">
+              Help me find a job that matches my skills
+            </div>
+            <div class="suggestion-chip" onclick="sendSuggestion(this)"
+              data-en="I have no experience, where do I start?"
+              data-np="मसँग अनुभव छैन, कहाँबाट सुरु गर्ने?">
+              I have no experience, where do I start?
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-box">
+          <textarea id="userInput" rows="1"
+            placeholder="Type your message... (English or नेपाली)"
+            data-en-placeholder="Type your message... (English or नेपाली)"
+            data-np-placeholder="आफ्नो सन्देश लेख्नुस्..."
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)">
+          </textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+          </button>
+        </div>
+        <div class="input-hint" id="input-hint">Press Enter to send · Shift+Enter for new line</div>
+      </div>
+    </div>
+
+  </div><!-- end .main -->
+
+  <script>
+    let currentLang = 'en';
+    let messages    = [];
+    let isLoading   = false;
+    const BACKEND   = 'http://localhost:5000';
+
+    // Generate a unique session ID for this browser session
+    // Used to count unique users in the dashboard
+    const SESSION_ID = sessionStorage.getItem('rojgar_session_id') || (() => {
+      const id = 'sess_' + Math.random().toString(36).substr(2, 9);
+      sessionStorage.setItem('rojgar_session_id', id);
+      return id;
+    })();
+
+    // ---- SAVE & RESTORE CHAT ----
+    // Saves the full conversation to sessionStorage after every message
+    function saveChat() {
+      sessionStorage.setItem('rojgar_messages', JSON.stringify(messages));
+    }
+
+    // Restores the chat bubbles from sessionStorage when page is revisited
+    function restoreChat() {
+      const saved = sessionStorage.getItem('rojgar_messages');
+      if (!saved) return;
+      const savedMessages = JSON.parse(saved);
+      if (!savedMessages.length) return;
+
+      // Hide welcome screen — we have history
+      document.getElementById('welcome').style.display = 'none';
+
+      // Re-render all messages
+      savedMessages.forEach(msg => {
+        if (msg.role === 'user') {
+          addMessage('user', msg.content);
+        } else if (msg.role === 'assistant') {
+          const isNepali = /[\u0900-\u097F]/.test(msg.content);
+          // Don't re-render CV banners — skip special signal messages
+          addMessage('ai', msg.content, isNepali);
+        }
+      });
+
+      // Restore the messages array for continued conversation
+      messages = savedMessages;
+    }
+
+    // ---- NEW PERSON — clears everything ----
+    function newPerson() {
+      const confirmMsg = currentLang === 'en'
+        ? 'Start fresh for a new person? This will clear the chat, CV, and all saved data.'
+        : 'नयाँ व्यक्तिको लागि सुरु गर्ने? यसले च्याट, CV र सबै डेटा मेटाउनेछ।';
+      if (!confirm(confirmMsg)) return;
+
+      // Clear all session and local data
+      sessionStorage.removeItem('rojgar_messages');
+      sessionStorage.removeItem('rojgar_lang_mode');
+      localStorage.removeItem('rojgar_chat');
+      localStorage.removeItem('rojgar_form');
+      // Keep rojgar_lang so UI language preference stays
+
+      // Send back to welcome page for language selection
+      window.location.href = 'welcome.html';
+    }
+
+    // ---- LANGUAGE SWITCHER ----
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('rojgar_lang', lang); // save across pages
+
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-np').classList.toggle('active', lang === 'np');
+
+      // Update all elements with data-en / data-np attributes
+      document.querySelectorAll('[data-en]').forEach(el => {
+        // Handle placeholder attributes on inputs
+        const enP = el.getAttribute('data-en-placeholder');
+        const npP = el.getAttribute('data-np-placeholder');
+        if (enP && npP) { el.placeholder = lang === 'en' ? enP : npP; return; }
+
+        // Handle normal text content
+        const enT = el.getAttribute('data-en');
+        const npT = el.getAttribute('data-np');
+        if (enT && npT) el.textContent = lang === 'en' ? enT : npT;
+      });
+
+      // Update welcome text (longer strings stored here)
+      document.getElementById('welcome-title').textContent = lang === 'en'
+        ? 'Find Your Right Career Path'
+        : 'सही क्यारियर बाटो खोज्नुस्';
+
+      document.getElementById('welcome-desc').textContent = lang === 'en'
+        ? "Tell me about yourself — your education, skills, and what kind of work interests you. I'll help you find the right job in Kathmandu."
+        : 'आफ्नो बारेमा बताउनुस् — शिक्षा, सीप र कस्तो काम मन पर्छ। म तपाईंलाई काठमाडौंमा सही जागिर खोज्न मद्दत गर्छु।';
+
+      document.getElementById('input-hint').textContent = lang === 'en'
+        ? 'Press Enter to send · Shift+Enter for new line'
+        : 'पठाउन Enter थिच्नुस् · नयाँ लाइनको लागि Shift+Enter';
+
+      // Switch body font for Nepali
+      document.body.style.fontFamily = lang === 'np'
+        ? "var(--font-nep)" : "var(--font)";
+    }
+
+    // ---- SEND MESSAGE ----
+    async function sendMessage(text) {
+      const input   = document.getElementById('userInput');
+      const userText = text || input.value.trim();
+      if (!userText || isLoading) return;
+
+      input.value = '';
+      autoResize(input);
+      document.getElementById('welcome').style.display = 'none';
+
+      addMessage('user', userText);
+      messages.push({ role: 'user', content: userText });
+      saveChat();
+
+      showTyping();
+      isLoading = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      // AbortController lets us cancel the request if it takes too long
+      const controller = new AbortController();
+      const timeoutId  = setTimeout(() => controller.abort(), 60000); // 60 second timeout
+
+      try {
+        const res  = await fetch(`${BACKEND}/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages,
+            lang_mode: sessionStorage.getItem('rojgar_lang_mode') || 'both',
+            session_id: SESSION_ID
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        const data = await res.json();
+        hideTyping();
+
+        if (data.error) {
+          addMessage('ai', '⚠️ ' + data.error);
+        } else {
+          let reply = data.reply;
+
+          // [READY_FOR_CV] is a hidden signal from AI meaning enough info collected
+          if (reply.includes('[READY_FOR_CV]')) {
+            reply = reply.replace('[READY_FOR_CV]', '').trim();
+            showCVBanner();
+            markStepDone('step-chat');
+          }
+
+          // Check if reply contains Devanagari characters → apply Nepali font
+          const isNepali = /[\u0900-\u097F]/.test(reply);
+          addMessage('ai', reply, isNepali);
+          messages.push({ role: 'assistant', content: reply });
+          saveChat();
+        }
+
+      } catch (e) {
+        clearTimeout(timeoutId);
+        hideTyping();
+        // Give a specific message for timeout vs connection error
+        if (e.name === 'AbortError') {
+          addMessage('ai', currentLang === 'en'
+            ? '⏱️ The AI is taking too long. Please try sending your message again.'
+            : '⏱️ AI ले धेरै समय लिइरहेछ। कृपया फेरि पठाउनुस्।');
+        } else {
+          addMessage('ai', currentLang === 'en'
+            ? '⚠️ Cannot connect. Make sure the backend is running on port 5000.'
+            : '⚠️ जडान हुन सकिएन। Backend port 5000 मा चलिरहेको छ भनी जाँच गर्नुस्।');
+        }
+      }
+
+      isLoading = false;
+      document.getElementById('sendBtn').disabled = false;
+    }
+
+    // Send a suggestion chip message
+    function sendSuggestion(el) {
+      sendMessage(currentLang === 'en'
+        ? el.getAttribute('data-en')
+        : el.getAttribute('data-np'));
+    }
+
+    // ---- ADD MESSAGE BUBBLE ----
+    function addMessage(role, text, isNepali = false) {
+      const wrap = document.createElement('div');
+      wrap.className = `message ${role}`;
+
+      const av = document.createElement('div');
+      av.className = `avatar ${role === 'ai' ? 'ai' : 'user-av'}`;
+      av.textContent = role === 'ai' ? '🎯' : '👤';
+
+      const bub = document.createElement('div');
+      bub.className = `bubble${isNepali ? ' nepali' : ''}`;
+
+      if (role === 'ai') {
+        // Parse markdown for AI replies — renders bold, bullets, headings etc.
+        // marked.parse() converts markdown text to HTML
+        bub.innerHTML = marked.parse(text, {
+          breaks: true,    // converts single line breaks to <br>
+          gfm: true        // enables GitHub-flavoured markdown (tables, strikethrough)
+        });
+      } else {
+        // User messages stay as plain text — no markdown needed
+        bub.textContent = text;
+      }
+
+      wrap.appendChild(av);
+      wrap.appendChild(bub);
+      document.getElementById('messages').appendChild(wrap);
+      document.getElementById('messages').scrollTop = 99999;
+    }
+
+    // ---- TYPING INDICATOR ----
+    function showTyping() {
+      const c = document.getElementById('messages');
+      const t = document.createElement('div');
+      t.className = 'message ai';
+      t.id = 'typing';
+      t.innerHTML = `<div class="avatar ai">🎯</div>
+        <div class="bubble">
+          <div class="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+          <div id="typing-hint" style="font-size:11px;color:var(--text3);margin-top:6px;display:none;">
+            ${currentLang === 'en' ? 'GPT-5.4 is thinking... this may take a few seconds' : 'GPT-5.4 सोच्दैछ... केही सेकेन्ड लाग्न सक्छ'}
+          </div>
+        </div>`;
+      c.appendChild(t);
+      c.scrollTop = 99999;
+      // Show hint after 4 seconds if still waiting
+      setTimeout(() => {
+        const hint = document.getElementById('typing-hint');
+        if (hint) hint.style.display = 'block';
+      }, 4000);
+    }
+
+    function hideTyping() {
+      const el = document.getElementById('typing');
+      if (el) el.remove();
+    }
+
+    // ---- CV READY BANNER ----
+    function showCVBanner() {
+      const c = document.getElementById('messages');
+      const b = document.createElement('div');
+      b.style.cssText = `background:rgba(232,98,42,0.12);border:1px solid var(--accent);
+        border-radius:12px;padding:14px 18px;text-align:center;cursor:pointer;
+        animation:fadeUp 0.4s ease;font-size:14px;`;
+      b.textContent = currentLang === 'en'
+        ? '✅ I have enough info to build your CV! Click here to generate it →'
+        : '✅ तपाईंको CV बनाउन पर्याप्त जानकारी छ! यहाँ क्लिक गर्नुस् →';
+      b.onclick = () => {
+        // Chat is already saved in sessionStorage as rojgar_messages
+        window.location.href = 'cv.html';
+      };
+      c.appendChild(b);
+      c.scrollTop = 99999;
+    }
+
+    // ---- PROGRESS STEPS ----
+    function markStepDone(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('current'); el.classList.add('done'); }
+    }
+
+    // ---- KEYBOARD HANDLER ----
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    }
+
+    // ---- AUTO-RESIZE TEXTAREA ----
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    // ---- LOAD JOBS INTO RIGHT PANEL ----
+    // ---- PAGE INIT ----
+    // Wrapped in window.onload so marked.js and DOM are fully ready before running
+    window.onload = () => {
+      // If no language chosen this session, send to welcome page first
+      if (!sessionStorage.getItem('rojgar_lang_mode')) {
+        window.location.href = 'welcome.html';
+        return;
+      }
+
+      // Load saved language
+      const savedLang = localStorage.getItem('rojgar_lang') || 'en';
+      if (savedLang !== 'en') setLang(savedLang);
+
+      // Restore previous chat history if user navigated away and came back
+      restoreChat();
+    };
+  </script>
+</body>
+</html>

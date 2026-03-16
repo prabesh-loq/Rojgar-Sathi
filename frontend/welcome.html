@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RojgarSathi — Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Nepali:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #0f0f11;
+      --surface: #1a1a1f;
+      --surface2:#222228;
+      --border:  #2e2e38;
+      --accent:  #e8622a;
+      --accent2: #f0954a;
+      --text:    #f0ede8;
+      --text2:   #9b9890;
+      --text3:   #5a5856;
+      --font:    'Plus Jakarta Sans', sans-serif;
+      --font-nep:'Tiro Devanagari Nepali', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Background subtle radial glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(232,98,42,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Main card */
+    .welcome-card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 520px;
+      width: 90%;
+      animation: fadeUp 0.6s ease;
+    }
+
+    /* Logo */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    /* Headline */
+    .headline {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .headline .highlight { color: var(--accent); }
+
+    /* Sub text */
+    .subtext {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* Section label above cards */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text3);
+      margin-bottom: 16px;
+    }
+
+    /* Language options */
+    .lang-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .lang-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lang-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(232,98,42,0.06), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .lang-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .lang-card:hover::before { opacity: 1; }
+
+    .lang-card.selected {
+      border-color: var(--accent);
+      background: rgba(232,98,42,0.08);
+    }
+
+    .lang-card.selected::before { opacity: 1; }
+
+    .lang-emoji {
+      font-size: 28px;
+      flex-shrink: 0;
+      width: 44px;
+      text-align: center;
+    }
+
+    .lang-info { flex: 1; }
+
+    .lang-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .lang-name .nep { font-family: var(--font-nep); }
+
+    .lang-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.4;
+    }
+
+    .lang-desc .nep { font-family: var(--font-nep); font-size: 13px; }
+
+    /* Checkmark — shown when selected */
+    .lang-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      font-size: 12px;
+    }
+
+    .lang-card.selected .lang-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* Continue button */
+    .continue-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.2s;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    .continue-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .continue-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+    .continue-btn:active { transform: scale(0.98); }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* Page exit animation */
+    .fade-out {
+      animation: fadeOut 0.4s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(-16px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="welcome-card" id="card">
+
+    <!-- Logo -->
+    <div class="logo-wrap">
+      <div class="logo-icon">🎯</div>
+      <div class="logo-text">Rojgar<span>Sathi</span></div>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="headline">
+      Your <span class="highlight">Career Companion</span><br/>
+      in Kathmandu
+    </h1>
+
+    <p class="subtext">
+      Get career advice, build your CV, find jobs, and practice interviews —
+      all in one place. Free for everyone.
+    </p>
+
+    <!-- Language selection -->
+    <div class="section-label">Choose your preferred language</div>
+
+    <div class="lang-options">
+
+      <!-- English -->
+      <div class="lang-card" id="card-en" onclick="selectLang('en', this)">
+        <div class="lang-emoji">🇬🇧</div>
+        <div class="lang-info">
+          <div class="lang-name">English</div>
+          <div class="lang-desc">Continue fully in English</div>
+        </div>
+        <div class="lang-check" id="check-en"></div>
+      </div>
+
+      <!-- Nepali -->
+      <div class="lang-card" id="card-np" onclick="selectLang('np', this)">
+        <div class="lang-emoji">🇳🇵</div>
+        <div class="lang-info">
+          <div class="lang-name"><span class="nep">नेपाली</span></div>
+          <div class="lang-desc"><span class="nep">पूर्ण रूपमा नेपालीमा जारी राख्नुस्</span></div>
+        </div>
+        <div class="lang-check" id="check-np"></div>
+      </div>
+
+    </div>
+
+    <!-- Continue button — appears after selection -->
+    <button class="continue-btn" id="continue-btn" onclick="proceed()">
+      Continue →
+    </button>
+
+    <div class="footer-note" id="footer-note">
+      You can always change this later from any page
+    </div>
+
+  </div>
+
+  <script>
+    let chosenLang = null;
+
+    function selectLang(lang, el) {
+      chosenLang = lang;
+
+      // Remove selected from all cards
+      document.querySelectorAll('.lang-card').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.lang-check').forEach(c => c.textContent = '');
+
+      // Mark chosen card
+      el.classList.add('selected');
+      el.querySelector('.lang-check').textContent = '✓';
+
+      // Show continue button with animation
+      document.getElementById('continue-btn').classList.add('visible');
+
+      // Update continue button text based on language
+      const btn = document.getElementById('continue-btn');
+      if (lang === 'np') {
+        btn.textContent = 'जारी राख्नुस् →';
+      } else {
+        btn.textContent = 'Continue →';
+      }
+
+      // Update footer note
+      const note = document.getElementById('footer-note');
+      if (lang === 'np') {
+        note.textContent = 'यो पछि जुनसुकै पृष्ठबाट परिवर्तन गर्न सकिन्छ';
+      } else {
+        note.textContent = 'You can always change this later from any page';
+      }
+    }
+
+    function proceed() {
+      if (!chosenLang) return;
+
+      // Save language preference
+      // UI language goes to localStorage (persists across sessions)
+      // lang_mode goes to sessionStorage (clears when tab is closed → welcome shows again next visit)
+      const uiLang = chosenLang === 'np' ? 'np' : 'en';
+      localStorage.setItem('rojgar_lang', uiLang);
+      sessionStorage.setItem('rojgar_lang_mode', chosenLang);
+
+      // Animate out then redirect
+      document.getElementById('card').classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 380);
+    }
+
+    // On load: if already chosen this session, skip to index
+    // Otherwise pre-select last used language for convenience
+    window.onload = () => {
+      const sessionMode = sessionStorage.getItem('rojgar_lang_mode');
+      if (sessionMode) {
+        // Already chosen this session — skip welcome
+        window.location.href = 'index.html';
+        return;
+      }
+      // Pre-select last used language from localStorage (just for convenience)
+      const lastLang = localStorage.getItem('rojgar_lang');
+      const modeMap  = { en: 'en', np: 'np' };
+      const mode     = modeMap[lastLang] || null;
+      if (mode) {
+        const cardMap = { en: 'card-en', np: 'card-np' };
+        const cardEl  = document.getElementById(cardMap[mode]);
+        if (cardEl) selectLang(mode, cardEl);
+      }
+    };
+  </script>
+
+</body>
+</html>
